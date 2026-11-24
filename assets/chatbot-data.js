@@ -4334,7 +4334,7 @@ const FAQ_DATA = [
     "keywords": [],
     "answer": [
       "Googleビジネスプロフィール（Googleマップの店舗情報）をGeminiにつなぐと、会話形式で次のことができます。<br>・口コミへの返信の下書き<br>・口コミの傾向の要約<br>・最新情報や特典の投稿づくり、公開日の予約<br>・営業時間などの更新、表示回数や検索キーワードの確認",
-      "<strong>使う条件</strong><br>オーナー確認済みのプロフィールを1つだけ管理していること、個人のGoogleアカウントでGemini（gemini.google.com）を使うこと、18歳以上であることなどです。",
+      "<strong>使う条件</strong><br>オーナー確認済みのプロフィールを1つだけ管理していること、個人のGoogleアカウントでGemini（gemini.google.com）を使うこと、18歳以上であることが条件です。また、Geminiの設定で「履歴」をオンにしておく必要があります。",
       "返信や投稿は、料金・日付・お客様の状況に合っているか、人が確認してから公開します。<br>2026年11月24日確認<br><a href=\"https://support.google.com/business/answer/17142585?hl=ja\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Googleの公式ヘルプ ↗</u></a>"
     ].join("<br><br>"),
     "related": ["salon-reviews", "salon-meo", "ai-safe-use", "ai-price"],

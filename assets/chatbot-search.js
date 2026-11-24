@@ -9,6 +9,7 @@ const MIN_INPUT_LENGTH = 2;
 
 // 短い語だけでは対象を特定できない場合は、既存の回答から選んでもらう。
 const SHORT_FAQ_ROUTES = new Map([
+    ['制作費', 'website-price'],
     ['売上', 'salon-sales-growth'],
     ['売り上げ', 'salon-sales-growth'],
     ['集客', 'salon-acquisition'],
@@ -222,6 +223,7 @@ function routeLatestAiTopic(q) {
     if (/line/.test(q) && /チャットボット|チャットproオプション|自動返信|自動応答|自動で(?:返|答|回答)/.test(q)) return 'ai-line-chatbot';
     if (/gemini|ジェミニ/.test(q) && /口コミ|クチコミ|レビュー|ビジネスプロフィール|ビジネスノートブック/.test(q)) return 'ai-google-reviews';
     if (namesAi && /google|グーグル|マップ/.test(q) && /口コミ|クチコミ|レビュー|ビジネスプロフィール/.test(q)) return 'ai-google-reviews';
+    if (/^最新(?:の)?ai(?:は何(?:ですか|でしょうか))?$/.test(q)) return 'ai-news';
     if (namesAi && /最新(?:情報|ニュース|動向|の動き)|新機能|ニュース|アップデート/.test(q) && !/調べ|調査|収集|競合|他店|検索/.test(q)) return 'ai-news';
     if (namesAi && /音声入力/.test(q) && !/議事録|文字起こし|会議|打ち合わせ/.test(q)) return 'ai-news';
     return null;
