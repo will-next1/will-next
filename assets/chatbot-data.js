@@ -135,7 +135,7 @@ const FAQ_DATA = [
     "link": "https://will-next1.github.io/will-next/web-production/#features",
     "linkText": "制作内容を詳しく見る",
     "priority": 10,
-    "lastVerified": "2026-09-25"
+    "lastVerified": "2026-11-24"
   },
   {
     "id": "website-pages-features",
@@ -183,7 +183,7 @@ const FAQ_DATA = [
     "link": "https://will-next1.github.io/will-next/web-production/#features",
     "linkText": "制作の特徴を見る",
     "priority": 10,
-    "lastVerified": "2026-09-25"
+    "lastVerified": "2026-11-24"
   },
   {
     "id": "website-domain-hosting",
@@ -226,7 +226,7 @@ const FAQ_DATA = [
     "link": "https://will-next1.github.io/will-next/web-production/#faq",
     "linkText": "維持費について確認する",
     "priority": 9,
-    "lastVerified": "2026-09-25"
+    "lastVerified": "2026-11-24"
   },
   {
     "id": "website-renewal",
@@ -563,7 +563,7 @@ const FAQ_DATA = [
     "link": "https://will-next1.github.io/will-next/salon-consulting/#support",
     "linkText": "コンサル内容を詳しく見る",
     "priority": 10,
-    "lastVerified": "2026-09-25"
+    "lastVerified": "2026-11-24"
   },
   {
     "id": "salon-meo",
@@ -593,7 +593,7 @@ const FAQ_DATA = [
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "相談する",
     "priority": 10,
-    "lastVerified": "2026-08-30"
+    "lastVerified": "2026-11-24"
   },
   {
     "id": "audit-about",
@@ -623,7 +623,7 @@ const FAQ_DATA = [
     "link": "",
     "linkText": "",
     "priority": 10,
-    "lastVerified": "2026-08-30"
+    "lastVerified": "2026-11-24"
   },
   {
     "id": "audit-price",
@@ -814,7 +814,7 @@ const FAQ_DATA = [
     "link": "",
     "linkText": "",
     "priority": 8,
-    "lastVerified": "2026-08-30"
+    "lastVerified": "2026-11-24"
   },
   {
     "id": "website-after-fix",
@@ -1000,7 +1000,7 @@ const FAQ_DATA = [
       "payment-monthly"
     ],
     "link": "https://will-next1.github.io/will-next/service-terms/",
-    "linkText": "サービス利用条件を確認する",
+    "linkText": "ご契約前の確認事項を見る",
     "priority": 8,
     "lastVerified": "2026-11-01"
   },
@@ -1026,7 +1026,7 @@ const FAQ_DATA = [
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "相談する",
     "priority": 8,
-    "lastVerified": "2026-08-30"
+    "lastVerified": "2026-11-24"
   },
   {
     "id": "audit-delivery",
@@ -1165,7 +1165,7 @@ const FAQ_DATA = [
     "link": "",
     "linkText": "",
     "priority": 8,
-    "lastVerified": "2026-08-30"
+    "lastVerified": "2026-11-24"
   },
   {
     "id": "payment-credit",
@@ -1231,7 +1231,7 @@ const FAQ_DATA = [
     "link": "",
     "linkText": "",
     "priority": 8,
-    "lastVerified": "2026-08-30"
+    "lastVerified": "2026-11-24"
   },
   {
     "id": "payment-estimate-cancel",
@@ -1255,7 +1255,7 @@ const FAQ_DATA = [
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "見積もりを相談する",
     "priority": 8,
-    "lastVerified": "2026-08-30"
+    "lastVerified": "2026-11-24"
   },
   {
     "id": "payment-invoice",
@@ -1282,7 +1282,7 @@ const FAQ_DATA = [
     "link": "",
     "linkText": "",
     "priority": 8,
-    "lastVerified": "2026-08-30"
+    "lastVerified": "2026-11-24"
   },
   {
     "id": "payment-monthly",
@@ -1305,7 +1305,7 @@ const FAQ_DATA = [
     "link": "",
     "linkText": "",
     "priority": 8,
-    "lastVerified": "2026-08-30"
+    "lastVerified": "2026-11-24"
   },
   {
     "id": "ai-support-about",
@@ -1412,7 +1412,7 @@ const FAQ_DATA = [
       "AI相談",
       "仕組み化"
     ],
-    "answer": "「時間がかかっている仕事」から、AIの使い方をご案内します。<br>・発信：投稿文、返信、画像、チラシ、動画の企画<br>・資料：手順書、提案書、議事録、翻訳<br>・数字と事務：Excel集計、請求書の下書き、予約やシフトの整理<br>・継続する仕事：定期確認、Dotsでの進捗整理<br><br>たとえば「投稿を考える時間を減らしたい」「毎月の資料作りが大変」と、そのまま質問してください。対応範囲と費用は、利用環境やご希望を確認してご案内します。",
+    "answer": "「時間がかかっている仕事」から、AIの使い方をご案内します。<br>・発信：投稿文、返信、画像、チラシ、動画の企画<br>・資料：手順書、提案書、議事録、翻訳<br>・数字と事務：Excel集計、請求書の下書き、予約やシフトの整理<br>・継続する仕事：定期確認、dotsでの進捗整理<br><br>たとえば「投稿を考える時間を減らしたい」「毎月の資料作りが大変」と、そのまま質問してください。対応範囲と費用は、利用環境やご希望を確認してご案内します。",
     "related": [
       "ai-writing",
       "ai-documents",
@@ -1846,7 +1846,7 @@ const FAQ_DATA = [
       "診断シート",
       "登録不要"
     ],
-    "answer": "登録不要で使える無料のサロン診断シートをご用意しています。集客・再来・客単価・メニュー・Web導線・運営など、ご自身で現在の状態を確認できます。<br><br>担当者との初回相談・簡易診断や、有料のPDF診断レポートとは別のサービスです。",
+    "answer": "登録不要で使える無料のサロン診断シートをご用意しています。Googleマップ、ホームページ、Hot Pepper Beauty、新規集客、リピート、客単価・メニュー設計、予約導線の7分野・22問で、ご自身で現在の状態を確認できます。<br><br>担当者との初回相談・簡易診断や、有料のPDF診断レポートとは別のサービスです。",
     "related": [
       "consultation-free",
       "salon-diagnosis-price"
@@ -1854,7 +1854,7 @@ const FAQ_DATA = [
     "link": "https://will-next1.github.io/salon-hearing-sheet/",
     "linkText": "無料セルフチェックを開く",
     "priority": 9,
-    "lastVerified": "2026-11-01"
+    "lastVerified": "2026-11-24"
   },
   {
     "id": "ai-beginner",
@@ -2793,7 +2793,7 @@ const FAQ_DATA = [
   {
     "id": "ai-dots",
     "category": "AI活用サポート",
-    "title": "Dots（ドッツ）でできること",
+    "title": "dots（ドッツ）でできること",
     "questions": [
       "Dotで何ができますか",
       "ドットを仕事に使いたい",
@@ -2807,7 +2807,7 @@ const FAQ_DATA = [
       "dot",
       "ドットを仕事"
     ],
-    "answer": "Dots（ドッツ）は、継続中の仕事を追いかけ、次に必要な作業を進めたり、結果や判断が必要な点を知らせたりするOpenAIのAIエージェントです。<br><br>サロンでの活用例として、キャンペーン準備の進捗整理、確認が必要な資料の洗い出し、案内文の下書きなどが考えられます。任せる仕事と確認するタイミングを決めるところからご相談いただけます。利用できる機能は契約・設定・接続先によって異なります。",
+    "answer": "dots（ドッツ）は、継続中の仕事を追いかけ、次に必要な作業を進めたり、結果や判断が必要な点を知らせたりするOpenAIのAIエージェントです。<br><br>サロンでの活用例として、キャンペーン準備の進捗整理、確認が必要な資料の洗い出し、案内文の下書きなどが考えられます。任せる仕事と確認するタイミングを決めるところからご相談いただけます。利用できる機能は契約・設定・接続先によって異なります。",
     "related": [
       "ai-dots-access",
       "ai-dots-control",
@@ -2826,7 +2826,7 @@ const FAQ_DATA = [
   {
     "id": "ai-dots-access",
     "category": "AI活用サポート",
-    "title": "Dotsを使う条件・パソコンとの接続",
+    "title": "dotsを使う条件・パソコンとの接続",
     "questions": [
       "Dotsは誰でも使えますか",
       "Dotsが表示されません",
@@ -2842,7 +2842,7 @@ const FAQ_DATA = [
       "ドッツをスマホ",
       "dotsパソコン"
     ],
-    "answer": "Dotsは対象アカウントに順次提供される機能です。契約プラン、地域、年齢条件、職場の管理設定などにより利用可否が変わるため、お使いのアカウントで確認します。<br><br>対応するスマートフォンアプリやパソコンから利用できます。クラウド側の作業は自分のパソコンがオフでも進められますが、そのパソコン内のファイルやアプリを使う作業には、接続・オンライン状態・アプリの起動が必要です。",
+    "answer": "dotsは対象アカウントに順次提供される機能です。契約プラン、地域、年齢条件、職場の管理設定などにより利用可否が変わるため、お使いのアカウントで確認します。<br><br>対応するスマートフォンアプリやパソコンから利用できます。クラウド側の作業は自分のパソコンがオフでも進められますが、そのパソコン内のファイルやアプリを使う作業には、接続・オンライン状態・アプリの起動が必要です。",
     "related": [
       "ai-dots",
       "ai-tool-cost",
@@ -2860,7 +2860,7 @@ const FAQ_DATA = [
   {
     "id": "ai-dots-control",
     "category": "AI活用サポート",
-    "title": "Dotsに任せる範囲・停止・確認",
+    "title": "dotsに任せる範囲・停止・確認",
     "questions": [
       "Dotsが勝手に投稿しませんか",
       "ドッツに全部任せて大丈夫",
@@ -2875,7 +2875,7 @@ const FAQ_DATA = [
       "ドッツに全部",
       "dots自動送信"
     ],
-    "answer": "最初に「調べる・整理する・下書きを作る」範囲を決め、公開・投稿・送信・購入・料金変更は内容を確認してから進める運用をご案内します。接続するサービスや使ってよい情報も限定します。<br><br>Dots本体の作業を一時停止しても、委任済みの作業や定期作業は別に停止が必要な場合があります。活動履歴と予約済みの作業を確認し、止めたい作業ごとに停止します。停止しても実行済みの操作が自動的に元に戻るわけではありません。",
+    "answer": "最初に「調べる・整理する・下書きを作る」範囲を決め、公開・投稿・送信・購入・料金変更は内容を確認してから進める運用をご案内します。接続するサービスや使ってよい情報も限定します。<br><br>dots本体の作業を一時停止しても、委任済みの作業や定期作業は別に停止が必要な場合があります。活動履歴と予約済みの作業を確認し、止めたい作業ごとに停止します。停止しても実行済みの操作が自動的に元に戻るわけではありません。",
     "related": [
       "ai-dots",
       "ai-safe-use",
@@ -2926,7 +2926,7 @@ const FAQ_DATA = [
   {
     "id": "ai-tool-choice",
     "category": "AI活用サポート",
-    "title": "ChatGPT・Work・Codex・Dotsの使い分け",
+    "title": "ChatGPT・Work・Codex・dotsの使い分け",
     "questions": [
       "ChatGPTとDotsの違いは",
       "WorkとCodexの違いを知りたい",
@@ -2942,7 +2942,7 @@ const FAQ_DATA = [
       "ai使い分け",
       "どのai"
     ],
-    "answer": "目的に合わせて選びます。<br>・ChatGPTの会話：質問、アイデア、文章の相談<br>・ChatGPT Work：調査・分析・資料づくりなどの作業<br>・Codex：ホームページやプログラムの制作・修正・検証<br>・Dots：継続する仕事の進捗確認や、次の作業の調整<br><br>一度に全部を導入する必要はありません。お困りの作業、利用環境、費用を確認し、始めやすい方法をご案内します。",
+    "answer": "目的に合わせて選びます。<br>・ChatGPTの会話：質問、アイデア、文章の相談<br>・ChatGPT Work：調査・分析・資料づくりなどの作業<br>・Codex：ホームページやプログラムの制作・修正・検証<br>・dots：継続する仕事の進捗確認や、次の作業の調整<br><br>一度に全部を導入する必要はありません。お困りの作業、利用環境、費用を確認し、始めやすい方法をご案内します。",
     "related": [
       "ai-dots",
       "ai-work",
@@ -4198,9 +4198,6 @@ const FAQ_DATA = [
       "Grok Bot",
       "グロックボット",
       "グロックボットって何",
-      "Muse",
-      "ミューズ",
-      "ミューズって何",
       "Gemini Spark",
       "ジェミニスパーク",
       "Claude Duet",
@@ -4208,17 +4205,17 @@ const FAQ_DATA = [
     ],
     "keywords": [],
     "answer": [
-      "普段使うアプリと任せたい仕事で選べます。<br>2026年11月19日確認",
-      "<strong>dots（OpenAI）</strong><br>ChatGPTで継続的に進めたい仕事に。定期調査や告知文の下書きに使えます。対象のProや法人向けプランなどで提供。<br><a href=\"https://help.openai.com/en/articles/20001530-getting-started-with-your-dot\" target=\"_blank\" rel=\"noopener noreferrer\"><u>OpenAIの公式案内 ↗</u></a>",
-      "<strong>Grok Bot</strong><br>チームで未対応の作業を拾い、SlackやMicrosoft Teamsで進めるのに向いています。チーム共有はTeam・Enterpriseプランが対象。<br><a href=\"https://x.ai/news/grok-bot-1-0\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Grok Botの公式案内 ↗</u></a>",
-      "<strong>Muse（Meta）</strong><br>GmailやGoogleカレンダーでメールや予定を整理。日本では2026年10月23日に提供開始。基本機能の多くを無料で使えます。<br><a href=\"https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Metaの公式案内 ↗</u></a>",
-      "<strong>Gemini Spark（Google）</strong><br>Gmail、Googleドキュメント、スプレッドシートを使う作業に。Googleは日本への提供拡大を発表しています。利用条件は機能によって異なります。<br><a href=\"https://blog.google/intl/ja-jp/company-news/technology/gemini-spark-comes-to-japan/\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Googleの公式案内 ↗</u></a>",
+      "普段使うアプリと任せたい仕事で選べます。<br>2026年11月24日確認",
+      "<strong>dots（OpenAI）</strong><br>ChatGPTで継続的に進めたい仕事に。定期調査や告知文の下書きに使えます。Proと一部のPlus（順次）、Business・Enterpriseなどで提供（EU・英国・スイスを除く）。<br><a href=\"https://help.openai.com/en/articles/20001530-getting-started-with-your-dot\" target=\"_blank\" rel=\"noopener noreferrer\"><u>OpenAIの公式案内 ↗</u></a>",
+      "<strong>Grok Bot</strong><br>チームで未対応の作業を拾い、SlackやMicrosoft Teamsで進めるのに向いています。チーム共有はTeam・Enterpriseプランが対象。2026年11月11日に1.0を公開。<br><a href=\"https://x.ai/news/grok-bot-1-0\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Grok Botの公式案内 ↗</u></a>",
+      "<strong>Muse（Meta）</strong><br>GmailやGoogleカレンダーでメールや予定を整理。Instagramとも連携。日本では2026年10月23日に提供開始。基本機能の多くを無料で使えます。<br><a href=\"https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Metaの公式案内 ↗</u></a>",
+      "<strong>Gemini Spark（Google）</strong><br>Gmail、Googleドキュメント、スプレッドシートを使う作業に。日本ではGoogle AI Pro・Ultraの契約者が対象です。利用条件は機能によって異なります。<br><a href=\"https://blog.google/intl/ja-jp/company-news/technology/gemini-spark-comes-to-japan/\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Googleの公式案内 ↗</u></a>",
       "<strong>Claude Duet（Anthropic）</strong><br>メールと予定から今日確認すべきことをまとめ、返信の下書きも作れます。米国の対象者に招待制で試験提供中。<br><a href=\"https://support.claude.com/en/articles/17631495-get-started-with-claude-duet\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Anthropicの公式案内 ↗</u></a>"
     ].join("<br><br>"),
-    "related": ["ai-agent-overview", "ai-agent-salon"],
+    "related": ["ai-muse", "ai-agent-overview", "ai-agent-salon"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "AI活用を相談する",
-    "lastVerified": "2026-11-19",
+    "lastVerified": "2026-11-24",
     "specific": true
   },
   {
@@ -4229,13 +4226,150 @@ const FAQ_DATA = [
       "サロンでの使い方",
       "サロンでAIエージェントを使うには",
       "AIエージェントでお店の仕事は何がラクになる",
-      "AIエージェントで、お店の仕事は何がラクになる"
+      "AIエージェントで、お店の仕事は何がラクになる",
+      "サロンでAIをどう使えばいい",
+      "サロン業務に使えるAIを知りたい",
+      "サロンの仕事でAIを使う例を教えて"
     ],
     "keywords": [],
-    "answer": "まずは、毎週繰り返す仕事をひとつ選びましょう。たとえば『来週の空き枠とメニューを渡すので、Instagramストーリーズ用の告知文を3案作ってください』と頼みます。<br><br>AIに渡すのは日時とメニューだけ。料金や予約リンクをスタッフが確認してから投稿する形なら、始めやすいです。",
-    "related": ["ai-agent-overview", "ai-agent-comparison"],
+    "answer": [
+      "毎週くり返す仕事から1つ選ぶと始めやすいです。<br>・Googleの口コミ返信：Geminiで下書きを作り、スタッフが確認して公開<br>・LINEのよくある質問：AIチャットボット(β)で、登録した回答を自動返信<br>・Instagramの告知：空き枠とメニューだけを渡して、文章を3案<br>・スタッフ向けの手順書：ChatGPTで作って共有<br>・売上の集計：月ごとの売上・客数・客単価を表とグラフに",
+      "お客様の名前・連絡先・カルテの内容はAIに入れない進め方を基本にします。料金や予約リンクは、人が確認してから公開します。<br>2026年11月24日確認"
+    ].join("<br><br>"),
+    "related": ["ai-google-reviews", "ai-line-chatbot", "ai-news", "ai-agent-comparison"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "AI活用を相談する",
+    "lastVerified": "2026-11-24",
+    "specific": true
+  },
+  {
+    "id": "ai-muse",
+    "category": "AIエージェント",
+    "title": "Muse（ミューズ）でできること",
+    "questions": [
+      "Muse",
+      "ミューズ",
+      "ミューズって何",
+      "Museとは",
+      "Museとは何ですか",
+      "ミューズとは",
+      "Museで何ができますか",
+      "Museの使い方を知りたい",
+      "Museをサロンで使いたい",
+      "Museは無料ですか",
+      "Museは日本で使えますか",
+      "MuseはInstagramとつなげますか",
+      "Muse for Small Businessとは",
+      "MetaのAIエージェント"
+    ],
+    "keywords": [],
+    "answer": [
+      "Muse（ミューズ）は、MetaのパーソナルAIエージェントです。メッセージを送る感覚で頼むと、計画を立てて作業を進め、アプリを閉じた後も続けます。<br>日本では2026年10月23日に提供が始まり、iPhone・Android・muse.ai で使えます。基本機能の多くは無料で、有料プランもあります。",
+      "<strong>日本向けに案内されている主な連携先</strong><br>Gmail、Googleカレンダー、Instagram など。メールのやり取りの管理、予定の調整、Instagramで保存した投稿の活用に使えます。",
+      "<strong>サロンでの使い方の例</strong><br>・問い合わせメールの整理と、返信の下書き<br>・予定の確認と調整<br>・Instagramで保存した参考投稿をもとにした、告知の案づくり",
+      "<strong>安全面</strong><br>メールの送信や購入などは、実行前に本人へ確認する設計です。Museはパスワードや支払い方法を見られないと案内されています。やりとりをAIの学習に使わせない設定もできます。<br>お客様の名前・連絡先・カルテの内容は入れない進め方を基本にします。",
+      "<strong>お店向けの機能について</strong><br>Instagramのプロアカウントの分析、Facebookページ、広告アカウントをつなぎ、投稿や広告の改善案を出す「Muse for Small Business」が、2026年9月29日に発表されています。公式ページでは米国・カナダが対象と案内されており、日本で使えるかは確認できていません。お使いのアプリでご確認ください。",
+      "2026年11月24日確認<br><a href=\"https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Metaの公式案内（日本での提供） ↗</u></a><br><a href=\"https://muse.ai/business\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Muse for Small Businessの公式ページ ↗</u></a>"
+    ].join("<br><br>"),
+    "related": ["ai-agent-comparison", "ai-agent-salon", "ai-safe-use"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
+    "lastVerified": "2026-11-24",
+    "sources": [
+      "https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/",
+      "https://about.fb.com/news/2026/09/introducing-muse-small-business/",
+      "https://muse.ai/business"
+    ],
+    "specific": true
+  },
+  {
+    "id": "ai-news",
+    "category": "AIエージェント",
+    "title": "AIの最新情報（2026年11月）",
+    "questions": [
+      "AIの最新情報",
+      "AIの最新情報を教えて",
+      "最新のAI情報",
+      "AIの最新ニュース",
+      "AIは最近何が変わりましたか",
+      "ChatGPTの最新情報",
+      "ChatGPT Spaceとは",
+      "ChatGPTスペースとは",
+      "GPT-6.2とは",
+      "生成AIの最新動向"
+    ],
+    "keywords": [],
+    "answer": [
+      "2026年11月の主な動きと、サロンでの使い道です。",
+      "・<strong>ChatGPTの新しいモデル（GPT-6.2）</strong>：11月23日から有料プランに順次。画像の読み取りや、細かい指示への対応が良くなりました。<br>・<strong>ChatGPT Space</strong>：11月20日からPlusに順次。ページやスライドを作り、Spaceを使える人と一緒に編集できます。スタッフ向けの手順書や、販促の進行表に。無料プランの人は開けず、公開リンクも作れません。<br>・<strong>ChatGPTの音声入力</strong>：11月18日から全プラン。話しながら文字になり、10分の上限がなくなりました。閉店後の業務メモや、投稿のネタ出しに。お客様の名前やカルテの内容は話さないでください。<br>・<strong>ChatGPT Images 2.6</strong>：11月4日公開。編集しても細部が崩れにくくなり、短い動き（GIF）も作れます。キャンペーン告知の素材に。施術写真は、実物と違って見えないか確認します。",
+      "・<strong>dots（OpenAI）</strong>：Proに加え、一部のPlusにも順次提供。<br>・<strong>Muse（Meta）</strong>：10月23日に日本で提供開始。Gmail・Googleカレンダー・Instagramなどと連携します。<br>・<strong>Googleビジネスプロフィール×Gemini</strong>：口コミ返信の下書きや、投稿づくりができます。",
+      "機能・料金・提供地域は変わることがあるため、使う時点で各社の公式案内を確認します。<br>2026年11月24日確認<br><a href=\"https://help.openai.com/en/articles/6825453-chatgpt-release-notes\" target=\"_blank\" rel=\"noopener noreferrer\"><u>ChatGPTの公式リリースノート（英語） ↗</u></a>"
+    ].join("<br><br>"),
+    "related": ["ai-muse", "ai-google-reviews", "ai-line-chatbot", "ai-agent-comparison"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
+    "lastVerified": "2026-11-24",
+    "sources": [
+      "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
+      "https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/",
+      "https://support.google.com/business/answer/17142585?hl=ja"
+    ],
+    "specific": true
+  },
+  {
+    "id": "ai-google-reviews",
+    "category": "AI活用サポート",
+    "title": "Googleマップの口コミ返信・投稿をAIで作りたい",
+    "questions": [
+      "Googleの口コミ返信をAIで作りたい",
+      "Googleマップの口コミ返信をAIで作りたい",
+      "Geminiで口コミに返信できますか",
+      "Geminiで口コミの返信を作りたい",
+      "口コミの返信をGeminiに任せたい",
+      "ビジネスノートブックとは",
+      "Googleマップの投稿をAIで作りたい",
+      "Geminiでお店の情報を更新できますか"
+    ],
+    "keywords": [],
+    "answer": [
+      "Googleビジネスプロフィール（Googleマップの店舗情報）をGeminiにつなぐと、会話形式で次のことができます。<br>・口コミへの返信の下書き<br>・口コミの傾向の要約<br>・最新情報や特典の投稿づくり、公開日の予約<br>・営業時間などの更新、表示回数や検索キーワードの確認",
+      "<strong>使う条件</strong><br>オーナー確認済みのプロフィールを1つだけ管理していること、個人のGoogleアカウントでGemini（gemini.google.com）を使うこと、18歳以上であることなどです。",
+      "返信や投稿は、料金・日付・お客様の状況に合っているか、人が確認してから公開します。<br>2026年11月24日確認<br><a href=\"https://support.google.com/business/answer/17142585?hl=ja\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Googleの公式ヘルプ ↗</u></a>"
+    ].join("<br><br>"),
+    "related": ["salon-reviews", "salon-meo", "ai-safe-use", "ai-price"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
+    "lastVerified": "2026-11-24",
+    "sources": ["https://support.google.com/business/answer/17142585?hl=ja"],
+    "specific": true
+  },
+  {
+    "id": "ai-line-chatbot",
+    "category": "AI活用サポート",
+    "title": "LINE公式アカウントのAI自動返信",
+    "questions": [
+      "LINEの自動返信をAIでしたい",
+      "LINEで自動返信したい",
+      "LINE公式アカウントのAIチャットボットとは",
+      "LINEのAIチャットボットを使いたい",
+      "LINEでよくある質問に自動で答えたい",
+      "LINEの問い合わせ対応を自動化したい",
+      "LINE公式アカウントでAIは使えますか",
+      "LINEのAIチャットボットはいくらですか",
+      "チャットProオプションとは"
+    ],
+    "keywords": [],
+    "answer": [
+      "LINE公式アカウントの「AIチャットボット(β)」は、お客様からのチャットをAIが読み取り、お店が登録したQ&Aから合う回答を自動で返す機能です。AIが自由に文章を作るのではなく、登録した回答から選びます。",
+      "サロンなら「予約は必要？」「キャンセルは？」「駐車場は？」など、よく届く質問に営業時間外でも返せます。",
+      "Q&Aの登録と動作確認は、どのアカウントでも試せます。お客様へ実際に自動返信するには「チャットProオプション」（公式案内では月額3,000円・税別）が必要です。設定はパソコンの管理画面から行います。業種によっては使えない場合があります。料金・提供条件は、申し込み時に公式案内で確認します。<br>2026年11月24日確認<br><a href=\"https://www.lycbiz.com/jp/column/line-official-account/service-information/ai-chatbot/\" target=\"_blank\" rel=\"noopener noreferrer\"><u>LINEヤフーの公式案内 ↗</u></a>"
+    ].join("<br><br>"),
+    "related": ["salon-line", "ai-booking", "ai-safe-use", "ai-price"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
+    "lastVerified": "2026-11-24",
+    "sources": ["https://www.lycbiz.com/jp/column/line-official-account/service-information/ai-chatbot/"],
     "specific": true
   },
   {
@@ -4281,6 +4415,7 @@ const FAQ_DATA = [
     "related": ["website-after-fix", "website-renewal"],
     "link": "https://will-next1.github.io/will-next/web-production/#contact",
     "linkText": "修正内容を相談する",
+    "lastVerified": "2026-11-24",
     "specific": true
   },
   {
@@ -4293,6 +4428,7 @@ const FAQ_DATA = [
     "related": ["consultation-free", "contact-general"],
     "link": "https://will-next1.github.io/will-next/salon-consulting/#contact",
     "linkText": "初回無料相談の窓口を見る",
+    "lastVerified": "2026-11-24",
     "specific": true
   },
   {

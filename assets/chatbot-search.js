@@ -36,6 +36,7 @@ const SHORT_FAQ_ROUTES = new Map([
     ['電話', 'contact-general'],
     ['メール', 'contact-general'],
     ['文章', ['website-writing', 'ai-writing']],
+    ['チャットボット', ['ai-line-chatbot', 'chatbot-about']],
     ['相談したい', 'contact-start']
 ]);
 
@@ -105,6 +106,8 @@ function routeFaqIntent(q) {
     // 管理者が用意した具体的な質問は、広いカテゴリーの案内より優先する。
     const specific = faqData.filter(f => f.specific && f.questions.some(question => normalizeText(question) === q));
     if (specific.length) return result(...specific.map(f=>f.id));
+    const latestAi = routeLatestAiTopic(q);
+    if (latestAi) return result(latestAi);
     const service = routeServiceIntent(q);
     if (service) return result(...(Array.isArray(service) ? service : [service]));
     const clarification = routeClarificationIntent(q);
@@ -203,6 +206,24 @@ function routeFaqIntent(q) {
         if (/月額/.test(q)) return result('website-price','website-extra-cost','salon-plan-comparison');
         return result('website-price','salon-plan-comparison','audit-price','ai-price');
     }
+    return null;
+}
+
+// 2026年11月に追加した回答（Muse・Googleの口コミ返信・LINEのAI自動返信・AIの最新情報）へ案内する。
+// 既存の回答に当てはまる質問は変えないよう、名前や用途がはっきりした質問だけを拾う。
+function routeLatestAiTopic(q) {
+    if (/(^|[^a-z])muse(?![a-z])|ミューズ/.test(q)) {
+        if (/顧客情報|顧客データ|お客様の情報|個人情報|機密/.test(q)) return 'ai-safe-use';
+        if (/違い|比較|使い分け|どっち|どちら|どれが/.test(q)) return 'ai-agent-comparison';
+        return 'ai-muse';
+    }
+    if (/このチャット|ここのチャット|ホームページ|診断/.test(q)) return null;
+    const namesAi = /(^|[^a-z])ai(?![a-z])|chatgpt|gemini|ジェミニ/.test(q);
+    if (/line/.test(q) && /チャットボット|チャットproオプション|自動返信|自動応答|自動で(?:返|答|回答)/.test(q)) return 'ai-line-chatbot';
+    if (/gemini|ジェミニ/.test(q) && /口コミ|クチコミ|レビュー|ビジネスプロフィール|ビジネスノートブック/.test(q)) return 'ai-google-reviews';
+    if (namesAi && /google|グーグル|マップ/.test(q) && /口コミ|クチコミ|レビュー|ビジネスプロフィール/.test(q)) return 'ai-google-reviews';
+    if (namesAi && /最新(?:情報|ニュース|動向|の動き)|新機能|ニュース|アップデート/.test(q) && !/調べ|調査|収集|競合|他店|検索/.test(q)) return 'ai-news';
+    if (namesAi && /音声入力/.test(q) && !/議事録|文字起こし|会議|打ち合わせ/.test(q)) return 'ai-news';
     return null;
 }
 
