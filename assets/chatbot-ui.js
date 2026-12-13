@@ -278,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const categories = [
             { label: 'ホームページ制作', category: 'ホームページ制作',
-                featured: ['website-scope', 'website-price', 'website-period', 'website-update-options', 'website-mobile', 'website-renewal'] },
+                featured: ['website-scope', 'website-price', 'website-security', 'website-period', 'website-update-options', 'website-mobile', 'website-renewal'] },
             { label: '美容サロンの集客支援', category: '美容サロンの集客支援',
                 featured: ['salon-consulting-about', 'salon-plan-comparison', 'salon-sales-growth', 'salon-visit-area', 'salon-acquisition', 'salon-remote'] },
             { label: 'ホームページ診断', category: 'ホームページ診断',
@@ -287,7 +287,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 featured: ['consultation-free', 'payment-method', 'payment-credit', 'payment-estimate-cancel', 'payment-monthly', 'payment-invoice'] },
             { label: 'AI活用サポート', category: 'AI活用サポート',
                 featured: ['ai-support-about', 'ai-price', 'ai-beginner', 'ai-writing', 'ai-safe-use', 'ai-automation'] },
-            { label: 'AIエージェント活用', category: 'AIエージェント', featured: [] },
+            { label: 'AIエージェント活用', category: 'AIエージェント',
+                featured: ['ai-news','ai-agent-overview','ai-secretary','ai-data','ai-instagram','ai-automation','ai-tool-cost','ai-agent-comparison','ai-safe-use'],
+                labels: {
+                    'ai-instagram': 'Instagramの集客に活用したい',
+                    'ai-automation': '日々の業務を自動化したい',
+                    'ai-tool-cost': 'AIの料金を比較したい',
+                    'ai-safe-use': 'AIの安全性について知りたい'
+                } },
             { label: 'お問い合わせ・受付時間', category: 'お問い合わせ',
                 featured: ['contact-general', 'contact-line', 'consultation-availability', 'service-overview', 'contact-start', 'company-representative'] }
         ];
@@ -313,6 +320,19 @@ document.addEventListener('DOMContentLoaded', () => {
         notice.className = 'chatbot-notice';
         notice.textContent = '個人情報・パスワード・認証コードは入力しないでください。';
         div.appendChild(notice);
+        const safety = findFaqById('site-security');
+        if (safety) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'choice-btn';
+            button.textContent = safety.title;
+            button.onclick = () => {
+                appendMessage('user', safety.title);
+                currentCategory = safety.category;
+                appendBotAnswer(safety);
+            };
+            div.appendChild(button);
+        }
         const details = document.createElement('details');
         details.className = 'chatbot-notice';
         const summary = document.createElement('summary');
@@ -329,28 +349,35 @@ document.addEventListener('DOMContentLoaded', () => {
     // カテゴリー選択後のサブ選択肢表示
     function showCategorySubMenu(item, offset = 0) {
         const { category, label, featured } = item;
-        const primary = featured.map(findFaqById).filter(faq => faq?.category === category);
-        const faqs = [...primary, ...getFaqsByCategory(category).filter(faq => !featured.includes(faq.id))];
+        const agentMenu = category === 'AIエージェント';
+        const primary = featured.map(findFaqById).filter(faq => faq && (agentMenu || faq.category === category));
+        const remaining = getFaqsByCategory(category).filter(faq => !featured.includes(faq.id));
+        if (agentMenu) remaining.unshift(findFaqById('ai-dots'));
+        const faqs = [...primary, ...remaining.filter(Boolean)];
         const div = document.createElement('div');
         div.className = 'message bot';
 
         const p = document.createElement('p');
-        p.textContent = `「${label}」について、どの内容でしょうか？`;
+        p.textContent = agentMenu && !offset ? "AIを、あなたのお店の戦力に。どんなことに興味がありますか？" : `「${label}」について、どの内容でしょうか？`;
         div.appendChild(p);
 
         if (faqs.length > 0) {
-            const pageSize = 6;
+            const pageSize = !offset ? Math.max(6, featured.length) : 6;
             faqs.slice(offset, offset + pageSize).forEach(faq => {
                 const btn = document.createElement('button');
                 btn.className = 'choice-btn';
-                btn.textContent = faq.title;
+                btn.type = "button";
+                btn.textContent = item.labels?.[faq.id] || faq.title;
                 btn.onclick = () => {
-                    appendMessage('user', faq.title);
+                    appendMessage('user', btn.textContent);
                     currentCategory = faq.category;
                     appendBotAnswer(faq);
                 };
                 div.appendChild(btn);
             });
+            if (agentMenu && !offset) {
+                div.appendChild(consultationLink('ウィルネクストに相談したい'));
+            }
             if (offset + pageSize < faqs.length) {
                 const more = document.createElement('button');
                 more.className = 'choice-btn';

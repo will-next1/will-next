@@ -58,6 +58,7 @@ const FAQ_DATA = [
     ],
     "answer": "ホームページ制作の料金は、ページ数や必要な機能によって異なります。詳しい料金は、現在の状況を確認したうえでご案内します。<br><br><strong>■ シンプルホームページ制作（更新が少ない方向け）</strong><br>99,000円（税込）<br>掲載内容が決まっていなくても大丈夫です。御社の強みやサービス内容を整理し、文章構成・デザイン・公開作業まで一貫してサポートします。<br>✓ 初期設定・デザイン制作<br>✓ スマートフォン対応<br>✓ 基本SEO設定<br>✓ AIO・AEO基本対応<br>✓ 予約・問い合わせ導線<br>✓ 公開作業<br>✓ 維持費無料<br><span>※無料提供枠を利用できる場合のサーバー維持費です。独自ドメイン・有料サービスの利用料、公開後の内容更新は別途費用がかかります。</span><br><br><strong>■ ホームページ作成サービス制作代行（自分で更新したい方向け）</strong><br>66,000円（税込）<br>Googleサイト、Jimdoなどを利用し、写真、料金、お知らせをお客様自身で更新できる形にします。<br>✓ 初期設定・デザイン制作<br>✓ スマートフォン対応<br>✓ 基本SEO設定<br>✓ AIO・AEO基本対応<br>✓ 予約・問い合わせ導線<br>✓ 公開作業<br><span style='font-size:12px;color:#666;'>※SEO・構造化データは、利用するサービスの仕様範囲内で対応します。</span>",
     "related": [
+      "website-security",
       "website-scope",
       "website-period"
     ],
@@ -65,6 +66,33 @@ const FAQ_DATA = [
     "linkText": "このプランを相談する",
     "priority": 10,
     "lastVerified": "2026-11-01"
+  },
+  {
+    "id": "website-security",
+    "category": "ホームページ制作",
+    "title": "制作するホームページの安全対策",
+    "questions": [
+      "制作するホームページの安全対策",
+      "ウィルネクストで制作するホームページはサイバー攻撃に強いですか",
+      "作ってもらうホームページは安全ですか",
+      "制作したサイトのセキュリティ対策は",
+      "静的サイトはなぜ安全ですか",
+      "ホームページ制作のセキュリティ",
+      "99,000円のプランの安全性",
+      "66,000円のプランの安全性"
+    ],
+    "keywords": [],
+    "answer": [
+      "シンプルホームページ制作（99,000円・税込）で静的方式を採用すると、攻撃の対象になる機能を減らせます。あらかじめ作ったページをそのまま表示する仕組みです。",
+      "<strong>不正ログインや改ざんのリスクを抑える</strong><br>公開サイト内に更新用の管理画面を設けません。ページの表示にデータベースや更新用のプラグインも不要なので、それらの弱点を狙った攻撃のリスクを減らせます。",
+      "<strong>お客様の情報を守る</strong><br>予約やお問い合わせを外部サービスで受け付けると、ホームページ本体にお客様の氏名や連絡先を保存せずに済みます。通信はHTTPSで暗号化し、盗み見や改ざんを防ぎます。",
+      "すべての攻撃を防ぐことはできません。公開用アカウントや連携先の管理も大切です。Googleサイト・Jimdoなどを使う66,000円（税込）のプランは各サービスの仕様により対策が異なります。"
+    ].join("<br><br>"),
+    "related": ["website-price", "website-domain-hosting", "site-security"],
+    "link": "https://will-next1.github.io/will-next/web-production/#security",
+    "linkText": "制作ページで安全対策を見る",
+    "specific": true,
+    "lastVerified": "2026-12-13"
   },
   {
     "id": "website-scope",
@@ -1370,65 +1398,17 @@ const FAQ_DATA = [
       "AIで仕事を楽にしたい",
       "AIを仕事に使う具体例を知りたい"
     ],
-    "keywords": [
-      "AI",
-      "活用",
-      "教える",
-      "使い方",
-      "サポート",
-      "ChatGPT",
-      "チャットGPT",
-      "内容",
-      "具体的に",
-      "生成AI",
-      "ChatGPT Work",
-      "Codex",
-      "AI初心者",
-      "AI入門",
-      "基礎",
-      "自動化",
-      "半自動化",
-      "業務効率化",
-      "繰り返し作業",
-      "AI導入",
-      "AI活用支援",
-      "AIコンサル",
-      "仕事に使う",
-      "小規模事業者",
-      "美容サロン",
-      "集客",
-      "Instagram投稿",
-      "SNS投稿",
-      "キャンペーン企画",
-      "案内文",
-      "資料作成",
-      "レポート作成",
-      "売上分析",
-      "口コミ分析",
-      "WEB制作",
-      "ホームページ制作",
-      "アプリ開発",
-      "AI講座",
-      "AI相談",
-      "仕組み化"
-    ],
-    "answer": "「時間がかかっている仕事」から、AIの使い方をご案内します。<br>・発信：投稿文、返信、画像、チラシ、動画の企画<br>・資料：手順書、提案書、議事録、翻訳<br>・数字と事務：Excel集計、請求書の下書き、予約やシフトの整理<br>・継続する仕事：定期確認、dotsでの進捗整理<br><br>たとえば「投稿を考える時間を減らしたい」「毎月の資料作りが大変」と、そのまま質問してください。対応範囲と費用は、利用環境やご希望を確認してご案内します。",
-    "related": [
-      "ai-writing",
-      "ai-documents",
-      "ai-getting-started",
-      "ai-tool-choice"
-    ],
+    "keywords": ["AI", "活用", "教える", "使い方", "サポート", "ChatGPT", "チャットGPT", "内容", "具体的に", "生成AI", "ChatGPT Work", "Codex", "AI初心者", "AI入門", "基礎", "自動化", "半自動化", "業務効率化", "繰り返し作業", "AI導入", "AI活用支援", "AIコンサル", "仕事に使う", "小規模事業者", "美容サロン", "集客", "Instagram投稿", "SNS投稿", "キャンペーン企画", "案内文", "資料作成", "レポート作成", "売上分析", "口コミ分析", "WEB制作", "ホームページ制作", "アプリ開発", "AI講座", "AI相談", "仕組み化"],
+    "answer": [
+      "「時間がかかっている仕事」から、AIの使い方をご案内します。<br>・発信：投稿文、返信、画像、チラシ、動画の企画や分析<br>・資料：手順書、提案書、議事録、翻訳<br>・数字と事務：Excel集計、請求書の下書き、予約やシフトの整理<br>・継続する仕事：定期調査、メールや予定の確認",
+      "たとえば「投稿を考える時間を減らしたい」「毎月の資料作りが大変」と、そのまま質問してください。対応範囲と費用は、利用環境やご希望を確認してご案内します。"
+    ].join("<br><br>"),
+    "related": ["ai-news", "ai-agent-comparison", "ai-agent-salon", "ai-getting-started", "ai-tool-choice"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "相談する",
     "priority": 10,
     "lastVerified": "2026-11-01",
-    "sources": [
-      "https://learn.chatgpt.com/docs/dots",
-      "https://learn.chatgpt.com/docs/artifacts-viewer",
-      "https://learn.chatgpt.com/docs/image-generation",
-      "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-overview"
-    ]
+    "sources": ["https://learn.chatgpt.com/docs/dots", "https://learn.chatgpt.com/docs/artifacts-viewer", "https://learn.chatgpt.com/docs/image-generation", "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-overview"]
   },
   {
     "id": "salon-light-price",
@@ -2081,6 +2061,43 @@ const FAQ_DATA = [
     "lastVerified": "2026-11-01"
   },
   {
+    "id": "site-security",
+    "category": "お問い合わせ",
+    "title": "当サイトとチャットの安全対策",
+    "questions": [
+      "このサイトは安全ですか",
+      "サイバー攻撃への対策は",
+      "サイバー攻撃",
+      "ウィルネクストのセキュリティ対策",
+      "このチャットは安全ですか",
+      "このチャットの履歴は残りますか",
+      "チャットの内容は保存されますか",
+      "このサイトの個人情報の取り扱い",
+      "質問は外部に送信されますか",
+      "このチャットは外部AIに送信しますか",
+      "当サイトとチャットの安全対策",
+      "プライバシーポリシー"
+    ],
+    "keywords": [],
+    "answer": [
+      "ウィルネクストでは、安心してご利用いただけるよう、通信の暗号化と個人情報の保護に取り組んでいます。",
+      "<strong>通信の盗み見や改ざんへの対策</strong><br>当サイトではHTTPSを使い、お使いの端末と公開サイトの間の通信を暗号化しています。",
+      "<strong>このチャットの仕組み</strong><br>質問に合う回答をお使いのブラウザ内で探します。チャット機能は質問文を外部の生成AIに送信せず、会話履歴を保存しません。チャットを閉じても、同じページで開き直すと会話が表示されます。画面から消すにはページを再読み込みしてください。",
+      "<strong>個人情報の管理</strong><br>当社のプライバシーポリシーでは、個人情報にアクセスできる担当者を代表者に限定し、個人情報を扱うGoogleアカウントに2段階認証を設定する方針を定めています。",
+      "アクセス解析にはGoogle Analytics、お問い合わせにはGoogleフォームを利用しています。このチャットには、お名前・連絡先・パスワード・認証コードなどを入力しないでください。"
+    ].join("<br><br>"),
+    "related": [
+      "website-security",
+      "contact-security",
+      "chatbot-about",
+      "ai-safe-use"
+    ],
+    "link": "https://will-next1.github.io/will-next/privacy-policy/",
+    "linkText": "プライバシーポリシーを読む",
+    "specific": true,
+    "lastVerified": "2026-12-13"
+  },
+  {
     "id": "contact-security",
     "category": "お問い合わせ",
     "title": "パスワード・個人情報の取り扱い",
@@ -2096,7 +2113,7 @@ const FAQ_DATA = [
       "顧客名簿"
     ],
     "answer": "パスワード、認証コード、顧客名簿などの個人情報は、このチャットに入力しないでください。<br><br>既存サイトの修正相談は、まず公開URLと直したい内容をお問い合わせフォームからお知らせください。必要な確認方法は個別にご案内します。",
-    "related": [],
+    "related": ["site-security"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "詳しい案内を見る",
     "priority": 9,
@@ -2676,30 +2693,29 @@ const FAQ_DATA = [
   {
     "id": "ai-data",
     "category": "AI活用サポート",
-    "title": "AIで売上資料や口コミを整理したい",
+    "title": "売上や経営を分析したい",
     "questions": [
       "AIで売上を分析したい",
       "AIで口コミをまとめたい",
       "AIで表を作りたい",
       "AIで資料を整理したい",
-      "AIで他店との違いを調べたい"
+      "AIで他店との違いを調べたい",
+      "売上や経営を分析したい",
+      "AIに経営相談はできますか",
+      "決算書をAIで分析できますか",
+      "AIで売上や経営を分析したい"
     ],
-    "keywords": [
-      "aiで売上",
-      "aiで口コミをまとめ",
-      "aiで表",
-      "aiで資料",
-      "aiで他店"
-    ],
-    "answer": "売上、メニュー、予約状況、口コミなど、業務資料の整理や比較、改善点の検討にAIを使う方法をご相談いただけます。<br><br>資料の内容や形式、利用ツールを確認して進めます。顧客名や連絡先などの個人情報は、このチャットに入力しないでください。",
-    "related": [
-      "ai-safe-use",
-      "ai-price"
-    ],
-    "link": "https://will-next1.github.io/will-next/salon-consulting/#ai-support",
-    "linkText": "詳しい案内・ご相談はこちら",
+    "keywords": ["aiで売上", "aiで口コミをまとめ", "aiで表", "aiで資料", "aiで他店"],
+    "answer": [
+      "売上が変わったときは、客数と客単価を前月や前年同月と比べます。売上表、予約の空き枠、メニュー別の集計を合わせると、改善したい曜日や時間帯を絞れます。",
+      "決算書なら売上・材料費・人件費・営業利益の推移を整理できます。口コミや公開情報も比較し、数字から分かることと、現場で確かめたいことを分けます。",
+      "個人情報や社外秘の資料はこのチャットに入力しないでください。ウィルネクストでは、美容サロンの経営経験をもとに、お店の規模やスタッフの働き方に合う活用方法をご提案します。"
+    ].join("<br><br>"),
+    "related": ["ai-neon", "ai-expansion", "ai-staff", "ai-promotion", "ai-safe-use"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
     "priority": 9,
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-13",
     "specific": true
   },
   {
@@ -2711,23 +2727,23 @@ const FAQ_DATA = [
       "AIで業務を自動化したい",
       "AIに全部任せられますか",
       "AIで定期的に確認したい",
-      "AIで投稿の準備を自動化したい"
+      "AIで投稿の準備を自動化したい",
+      "毎日の事務作業を自動化できますか",
+      "日々の業務を自動化したい",
+      "事務作業を自動化したい",
+      "毎日の事務作業を自動化したい",
+      "繰り返す作業をAIで楽にしたい"
     ],
-    "keywords": [
-      "自動化",
-      "繰り返す作業",
-      "aiに全部",
-      "aiで定期的"
-    ],
-    "answer": "繰り返す情報確認や下書き作成などを整理し、人が結果を確認しながら進める半自動化をご相談いただけます。まず、時間がかかっている作業を1つ確認します。<br><br>使うサービスの機能や権限によって対応範囲が変わります。料金変更、投稿・送信など外部に影響する操作は、人が内容を確認する進め方をご案内します。",
-    "related": [
-      "ai-support-about",
-      "ai-price"
-    ],
+    "keywords": ["自動化", "繰り返す作業", "aiに全部", "aiで定期的"],
+    "answer": [
+      "繰り返す情報確認や下書き作成などを整理し、人が結果を確認しながら進める半自動化をご相談いただけます。まず、時間がかかっている作業を1つ確認します。",
+      "使うサービスの機能や権限によって対応範囲が変わります。料金変更、投稿・送信など外部に影響する操作は、人が内容を確認する進め方をご案内します。"
+    ].join("<br><br>"),
+    "related": ["ai-grok", "ai-dots", "ai-secretary", "ai-limits", "ai-price"],
     "link": "https://will-next1.github.io/will-next/salon-consulting/#ai-support",
     "linkText": "詳しい案内・ご相談はこちら",
     "priority": 9,
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-13",
     "specific": true
   },
   {
@@ -2739,24 +2755,21 @@ const FAQ_DATA = [
       "AIにお客様の情報を入れていいですか",
       "AIの間違いはどう確認する",
       "AIに何を入力していいか分からない",
-      "AIに顧客データを渡すのが不安"
+      "AIに顧客データを渡すのが不安",
+      "AIの安全性について知りたい",
+      "お客様の情報をAIに入力しても大丈夫ですか",
+      "AIに入れる情報・回答の確認について"
     ],
-    "keywords": [
-      "aiの答え",
-      "aiの間違い",
-      "aiにお客様",
-      "aiに何を入力",
-      "aiに顧客データ"
-    ],
-    "answer": "AIが作った文章や分析は、そのまま確定せず、元資料や実際の条件と照合します。料金・日付・実績などは特に確認が必要です。<br><br>個人情報や社外秘の資料は、利用目的・必要性・使うサービスの設定を確認して扱います。このチャットには入力しないでください。",
-    "related": [
-      "contact-security",
-      "ai-beginner"
-    ],
+    "keywords": ["aiの答え", "aiの間違い", "aiにお客様", "aiに何を入力", "aiに顧客データ"],
+    "answer": [
+      "AIが作った文章や分析は、そのまま確定せず、元資料や実際の条件と照合します。料金・日付・実績などは特に確認が必要です。",
+      "個人情報や社外秘の資料は、利用目的・必要性・使うサービスの設定を確認して扱います。このチャットには入力しないでください。"
+    ].join("<br><br>"),
+    "related": ["site-security", "ai-limits", "contact-security", "ai-beginner"],
     "link": "https://will-next1.github.io/will-next/salon-consulting/#ai-support",
     "linkText": "詳しい案内・ご相談はこちら",
     "priority": 9,
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-13",
     "specific": true
   },
   {
@@ -2799,29 +2812,31 @@ const FAQ_DATA = [
       "ドットを仕事に使いたい",
       "Dotsをサロンで使えますか",
       "Dotsで販促準備を進めたい",
-      "ドッツの使い方を相談したい"
-    ],
-    "keywords": [
+      "ドッツの使い方を相談したい",
       "dots",
       "ドッツ",
-      "dot",
-      "ドットを仕事"
+      "Dotsとは",
+      "Dotsとは何ですか",
+      "ドッツとは",
+      "ドッツって何",
+      "ドッツって何ですか",
+      "ChatGPTのドッツって何",
+      "dots（ドッツ）でできること"
     ],
-    "answer": "dots（ドッツ）は、継続中の仕事を追いかけ、次に必要な作業を進めたり、結果や判断が必要な点を知らせたりするOpenAIのAIエージェントです。<br><br>サロンでの活用例として、キャンペーン準備の進捗整理、確認が必要な資料の洗い出し、案内文の下書きなどが考えられます。任せる仕事と確認するタイミングを決めるところからご相談いただけます。利用できる機能は契約・設定・接続先によって異なります。",
-    "related": [
-      "ai-dots-access",
-      "ai-dots-control",
-      "ai-tool-choice",
-      "ai-price"
-    ],
+    "keywords": ["dots", "ドッツ", "dot", "ドットを仕事"],
+    "answer": [
+      "dotsは、ChatGPTで会話をしていない間も、依頼した仕事を進めてくれるOpenAIのアシスタントです。",
+      "<strong>例えば、毎週の競合調査に</strong><br>「月曜日に近隣のネイルサロンの公開キャンペーンを調べて。前週との違いを、確認日と掲載元のリンク付きで報告して」",
+      "週ごとの売上集計、月次報告書の更新、Instagramの投稿企画、メールの返信案、補助金の公募情報の確認にも活用できます。使ってよい資料と、報告するタイミングを指定しましょう。",
+      "<a href=\"https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/\" target=\"_blank\" rel=\"noopener noreferrer\"><u>OpenAIの公式案内 ↗</u></a>"
+    ].join("<br><br>"),
+    "related": ["ai-dots-access", "ai-dots-control", "ai-duet", "ai-agent-comparison"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "AI活用を相談する",
     "priority": 9,
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-13",
     "specific": true,
-    "sources": [
-      "https://learn.chatgpt.com/docs/dots"
-    ]
+    "sources": ["https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/"]
   },
   {
     "id": "ai-dots-access",
@@ -2834,28 +2849,22 @@ const FAQ_DATA = [
       "Dotsはパソコンを切っても動く",
       "Dotsの利用条件を教えて",
       "Dotsは無料プランで使えますか",
-      "ドットが使えない"
+      "ドットが使えない",
+      "dotsを使う条件・パソコンとの接続"
     ],
-    "keywords": [
-      "dots利用条件",
-      "dotsが表示",
-      "ドッツをスマホ",
-      "dotsパソコン"
-    ],
-    "answer": "dotsは対象アカウントに順次提供される機能です。契約プラン、地域、年齢条件、職場の管理設定などにより利用可否が変わるため、お使いのアカウントで確認します。<br><br>対応するスマートフォンアプリやパソコンから利用できます。クラウド側の作業は自分のパソコンがオフでも進められますが、そのパソコン内のファイルやアプリを使う作業には、接続・オンライン状態・アプリの起動が必要です。",
-    "related": [
-      "ai-dots",
-      "ai-tool-cost",
-      "ai-connections"
-    ],
+    "keywords": ["dots利用条件", "dotsが表示", "ドッツをスマホ", "dotsパソコン"],
+    "answer": [
+      "ChatGPTのPlus・Proなどで利用できます。アカウントや地域、職場の管理設定によって利用条件が変わります。スマホアプリやパソコンで「dot」が表示されるか確認してください。",
+      "クラウド側の作業は自分のパソコンがオフでも進められます。パソコン内のファイルやアプリを使う場合は、必要な接続や起動状態を確認しましょう。",
+      "<a href=\"https://help.openai.com/ja-jp/articles/20001530-getting-started-with-your-dot\" target=\"_blank\" rel=\"noopener noreferrer\"><u>OpenAIの公式案内 ↗</u></a>"
+    ].join("<br><br>"),
+    "related": ["ai-dots", "ai-tool-cost", "ai-connections"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "AI活用を相談する",
     "priority": 9,
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-13",
     "specific": true,
-    "sources": [
-      "https://learn.chatgpt.com/docs/dots"
-    ]
+    "sources": ["https://help.openai.com/ja-jp/articles/20001530-getting-started-with-your-dot"]
   },
   {
     "id": "ai-dots-control",
@@ -2933,30 +2942,21 @@ const FAQ_DATA = [
       "DotsとWorkは何が違う",
       "どのAIを選べばいいですか",
       "チャットGPTとドッツの使い分け",
-      "AIツールを選ぶ相談をしたい"
+      "AIツールを選ぶ相談をしたい",
+      "ChatGPT・Work・Codex・dotsの使い分け"
     ],
-    "keywords": [
-      "dots違い",
-      "codex違い",
-      "work違い",
-      "ai使い分け",
-      "どのai"
-    ],
-    "answer": "目的に合わせて選びます。<br>・ChatGPTの会話：質問、アイデア、文章の相談<br>・ChatGPT Work：調査・分析・資料づくりなどの作業<br>・Codex：ホームページやプログラムの制作・修正・検証<br>・dots：継続する仕事の進捗確認や、次の作業の調整<br><br>一度に全部を導入する必要はありません。お困りの作業、利用環境、費用を確認し、始めやすい方法をご案内します。",
-    "related": [
-      "ai-dots",
-      "ai-work",
-      "ai-website-tools",
-      "ai-tool-cost"
-    ],
+    "keywords": ["dots違い", "codex違い", "work違い", "ai使い分け", "どのai"],
+    "answer": [
+      "目的に合わせて選びます。<br>・ChatGPTの会話：質問、アイデア、文章の相談<br>・ChatGPT Work：調査・分析・資料づくりなどの作業<br>・Codex：ホームページやプログラムの制作・修正・検証<br>・dots：継続する仕事の進捗確認や、次の作業の調整",
+      "一度に全部を導入する必要はありません。お困りの作業、利用環境、費用を確認し、始めやすい方法をご案内します。"
+    ].join("<br><br>"),
+    "related": ["ai-agent-comparison", "ai-dots", "ai-work", "ai-website-tools", "ai-tool-cost"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "AI活用を相談する",
     "priority": 9,
     "lastVerified": "2026-11-01",
     "specific": true,
-    "sources": [
-      "https://learn.chatgpt.com/docs/dots"
-    ]
+    "sources": ["https://learn.chatgpt.com/docs/dots"]
   },
   {
     "id": "ai-images",
@@ -3180,33 +3180,28 @@ const FAQ_DATA = [
       "コーデックスで何ができますか",
       "AIで小さなアプリを作りたい",
       "AIで業務用のツールを作れますか",
-      "AIでホームページを点検したい"
+      "AIでホームページを点検したい",
+      "AIだけでホームページは作れますか",
+      "AIでホームページは作れますか",
+      "Codexでホームページや小さな仕組みを作りたい"
     ],
-    "keywords": [
-      "codex",
-      "コーデックス",
-      "aiアプリ",
-      "aiツール制作"
-    ],
-    "answer": "Codexなどを使い、ホームページの文章や機能の修正、動作確認、小さな業務用ツールの試作を進める活用をご相談いただけます。<br><br>必要な機能と利用環境を整理し、元データのバックアップを取って、変更と検証を進めます。公開や既存サービスへの反映は確認してから行います。制作・開発の範囲と料金は、ご相談内容に応じて事前にご案内します。",
-    "related": [
-      "website-price",
-      "ai-tool-choice",
-      "ai-price"
-    ],
+    "keywords": ["codex", "コーデックス", "aiアプリ", "aiツール制作"],
+    "answer": [
+      "AIでページの構成、文章、デザイン、コードまで作成できます。AstraやCodexを使った制作・修正や、業務ツールの試作もご相談いただけます。",
+      "公開前に、お店の方が料金や営業時間、写真の使用許可を確認し、スマホ表示・予約リンク・問い合わせフォームを実際に試すことが大切です。制作範囲と料金は事前にご案内します。"
+    ].join("<br><br>"),
+    "related": ["ai-astra", "ai-carbon", "website-price", "ai-price"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "AI活用を相談する",
     "priority": 9,
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-13",
     "specific": true,
-    "sources": [
-      "https://learn.chatgpt.com/docs/dots"
-    ]
+    "sources": ["https://learn.chatgpt.com/docs/dots"]
   },
   {
     "id": "ai-tool-cost",
     "category": "AI活用サポート",
-    "title": "AIツールの利用料とサポート料金",
+    "title": "AIの利用料とサポート料金を比べたい",
     "questions": [
       "Dotsの料金はいくらですか",
       "ドッツは無料ですか",
@@ -3214,35 +3209,31 @@ const FAQ_DATA = [
       "Codexは別料金ですか",
       "AIツールの利用料はサポートに含まれますか",
       "Workの月額費用はいくら",
-      "ドットはいくらですか"
+      "ドットはいくらですか",
+      "AIの料金を比較したい",
+      "AIツールの月額料金はどれくらい必要ですか",
+      "Museは無料ですか",
+      "AIの利用料とサポート料金を比べたい"
     ],
-    "keywords": [
-      "dots料金",
-      "ドッツ無料",
-      "chatgpt利用料",
-      "codex料金",
-      "aiツール利用料"
-    ],
-    "answer": "AIツールの契約・利用料と、ウィルネクストのAI活用サポート料金は別に確認します。ツール側の料金や利用上限は、契約プラン・提供地域・追加利用などで変わるため、ご利用時点の公式案内で確認します。ツールの契約条件・支払い・解約方法も利用先の公式案内で確認します。<br><br>サポート料金は、ご希望の作業や支援範囲を伺ってご案内します。導入前に、ツールの利用料と当社の支援費用をそれぞれ確認できるようにご案内します。",
-    "related": [
-      "ai-price",
-      "ai-dots-access",
-      "ai-tool-choice"
-    ],
+    "keywords": ["dots料金", "ドッツ無料", "chatgpt利用料", "codex料金", "aiツール利用料"],
+    "answer": [
+      "<strong>AIの利用料</strong><br>各社に支払う契約料です。今のプランで目的のモデルが使えるか、動画の回数や定期実行の上限、人数分の料金、追加費用を比べましょう。利用条件や金額は各社の最新の案内で確認します。",
+      "<strong>プランを比べる例</strong><br>・Museは利用上限付きで無料。<br>・dotsはChatGPT Plusなどで利用可能。<br>・Claude DuetはPro、Max、Ultra、Teamが対象。<br>・Grok BotはGrok Buildの有料プランなどで利用可能。",
+      "2026年12月13日確認<br><a href=\"https://www.meta.com/ja-jp/help/subscriptions/1021145227643680/\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Muse ↗</u></a>　<a href=\"https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/\" target=\"_blank\" rel=\"noopener noreferrer\"><u>dots ↗</u></a>　<a href=\"https://support.claude.com/en/articles/17631495-get-started-with-claude-duet\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Claude Duet ↗</u></a>　<a href=\"https://grok.com/help/grok-bot/plans\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Grok Bot ↗</u></a>",
+      "<strong>ウィルネクストのサポート料金</strong><br>設定、操作説明、業務の自動化など、ご希望の範囲に合わせて事前にご案内します。AIの利用料と分けて確認できます。"
+    ].join("<br><br>"),
+    "related": ["ai-agent-comparison", "ai-price", "ai-dots-access"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "AI活用を相談する",
     "priority": 9,
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-13",
     "specific": true,
-    "sources": [
-      "https://learn.chatgpt.com/docs/dots",
-      "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-overview"
-    ]
+    "sources": ["https://www.meta.com/ja-jp/help/subscriptions/1021145227643680/", "https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/", "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet", "https://grok.com/help/grok-bot/plans"]
   },
   {
     "id": "ai-video",
     "category": "AI活用サポート",
-    "title": "AIで動画・リールを作りたい",
+    "title": "AIで動画・リールを作成、分析したい",
     "questions": [
       "AIで動画を作れますか",
       "AIでリールを作りたい",
@@ -3250,25 +3241,25 @@ const FAQ_DATA = [
       "リールの台本を考えてほしい",
       "動画の構成を考えるのが大変",
       "動画に字幕を付けたい",
-      "写真から動画を作る相談をしたい"
+      "写真から動画を作る相談をしたい",
+      "Instagramの動画を分析できますか",
+      "リールをAIで分析したい",
+      "インスタの動画を分析したい",
+      "リール動画を分析したい",
+      "Instagramの動画を分析したい",
+      "AIで動画・リールを作成、分析したい"
     ],
-    "keywords": [
-      "動画制作",
-      "リール",
-      "動画の台本",
-      "字幕"
-    ],
-    "answer": "動画やリールの企画、短い台本、撮影する場面の整理、字幕の文章、表紙や素材づくりにAIを使う方法をご相談いただけます。<br><br>動画そのものの生成・編集は、利用ツール、元の写真・動画、長さ、音声の有無を確認して対応範囲をご案内します。人物や施術結果が実際と違って見えないか、音楽や素材を使用できるか確認してから掲載します。",
-    "related": [
-      "ai-images",
-      "ai-writing",
-      "ai-rights",
-      "ai-price"
-    ],
+    "keywords": ["動画制作", "リール", "動画の台本", "字幕"],
+    "answer": [
+      "企画、台本、撮影する場面、字幕や表紙の案を作れます。動画入力に対応したChatGPTでは、GPT-6.3 Astraに映像と音声を確認してもらえます。",
+      "「最初の3秒でどんな施術か伝わる？ 字幕が読みにくい部分も教えて」と頼むと、撮り直しや編集の参考になります。",
+      "動画の生成・編集に使える機能はツールにより異なります。掲載前に、写っている方の許可、仕上がりの正確さ、音楽や素材の利用条件を確認しましょう。"
+    ].join("<br><br>"),
+    "related": ["ai-astra", "ai-instagram", "ai-images", "ai-rights", "ai-price"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "AI活用を相談する",
     "priority": 9,
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-13",
     "specific": true
   },
   {
@@ -3554,31 +3545,29 @@ const FAQ_DATA = [
   {
     "id": "ai-limits",
     "category": "AI活用サポート",
-    "title": "AIにできないこと・任せない方がよいこと",
+    "title": "AIにどこまで仕事を任せられる？",
     "questions": [
       "AIにできないことは何",
       "AIだけで全部できますか",
       "AIは間違えませんか",
       "AIに全部任せて放置できますか",
       "AIが苦手なことを知りたい",
-      "AIに任せてはいけないことは"
+      "AIに任せてはいけないことは",
+      "AIにどこまで仕事を任せられるの",
+      "AIにどこまで任せられますか",
+      "AIにどこまで仕事を任せられる？"
     ],
-    "keywords": [
-      "aiできない",
-      "ai苦手",
-      "ai放置",
-      "ai限界"
-    ],
-    "answer": "AIは下書き・整理・比較などを手伝えますが、内容の正しさや成果を保証するものではありません。情報が古い、数字や名前を間違える、実際の状況を把握できないことがあります。<br><br>契約、税務、重要な顧客対応、公開・送信、料金や予約の変更は、責任者が確認する進め方にします。人の判断が必要な部分と、繰り返し作業を手伝う部分を分けてご提案します。",
-    "related": [
-      "ai-safe-use",
-      "ai-effect",
-      "ai-dots-control"
-    ],
+    "keywords": ["aiできない", "ai苦手", "ai放置", "ai限界"],
+    "answer": [
+      "調査、集計、資料の整理、返信の下書きから始めると、結果を確認しやすくなります。",
+      "<strong>責任者が最終確認すること</strong><br>・お客様への送信や予約の変更<br>・SNS投稿、ホームページの公開<br>・支払い、購入、契約、税務の判断<br>・個人情報の取り扱い",
+      "自動実行の設定によっては確認を待たずに処理が進むことがあります。権限を絞り、数字や日付を元資料と照らし合わせてください。"
+    ].join("<br><br>"),
+    "related": ["ai-safe-use", "ai-dots-control", "ai-automation"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "AI活用を相談する",
     "priority": 9,
-    "lastVerified": "2026-11-01",
+    "lastVerified": "2026-12-13",
     "specific": true
   },
   {
@@ -4172,51 +4161,343 @@ const FAQ_DATA = [
       "AIエージェントって何ですか",
       "AIエージェントとは何ですか",
       "AIエージェント活用",
-      "AIエージェントで何ができる"
+      "AIエージェントで何ができる",
+      "AIエージェントとは？"
     ],
     "keywords": [],
-    "answer": "AIエージェントは、目標を伝えると、情報を調べたり、資料を整理したり、下書きを作ったりと、複数の作業を進められるAIです。<br><br>たとえばサロンなら、『来週の空き枠をもとに、Instagramの告知文を3案作って』と頼めます。サービスや設定によっては、決まった曜日に同じ作業を繰り返すこともできます。",
-    "related": ["ai-agent-comparison", "ai-agent-salon"],
+    "answer": [
+      "AIエージェントは、目標を伝えると、情報を調べたり、資料を整理したり、下書きを作ったりと、複数の作業を進められるAIです。",
+      "たとえばサロンなら、『来週の空き枠をもとに、Instagramの告知文を3案作って』と頼めます。サービスや設定によっては、決まった曜日に同じ作業を繰り返すこともできます。"
+    ].join("<br><br>"),
+    "related": ["ai-agent-comparison", "ai-agent-salon", "ai-secretary", "ai-limits"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "AI活用を相談する",
-    "specific": true
+    "specific": true,
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "ai-astra",
+    "category": "AIエージェント",
+    "title": "GPT-6.3 Astra（アストラ）でできること",
+    "questions": [
+      "GPT-6.3 Astra",
+      "GPT6.3",
+      "アストラ",
+      "6.3アストラ",
+      "アストラって何がすごいの",
+      "GPT Astra",
+      "Astra",
+      "GPT-6.3 Astra（アストラ）でできること"
+    ],
+    "keywords": [],
+    "answer": [
+      "OpenAIのGPT-6.3 Astraは、動画の動きや音声を読み取れます。対応するChatGPTで、投稿前のリールを見せて改善点を相談できます。",
+      "<strong>例えば、ネイルの動画なら</strong><br>「仕上がりが一番よく見えるのは何秒のところ？ 冒頭の3秒に使う場面と短い字幕を提案して」",
+      "ホームページのスマホ画面から予約しづらい箇所を探したり、売上表を分析したり、スタッフ用の手順書や事業計画書を作ったりすることもできます。",
+      "動画や音声は、利用の許可を得た素材を使いましょう。<a href=\"https://openai.com/index/introducing-gpt-6-3-astra/\" target=\"_blank\" rel=\"noopener noreferrer\"><u>OpenAIの公式案内 ↗</u></a>"
+    ].join("<br><br>"),
+    "related": ["ai-video", "ai-website-tools", "ai-data", "ai-chatgpt-gemini", "ai-agent-comparison"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
+    "specific": true,
+    "sources": ["https://openai.com/index/introducing-gpt-6-3-astra/"],
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "ai-neon",
+    "category": "AIエージェント",
+    "title": "Gemini 4 Neon（ネオン）でできること",
+    "questions": [
+      "Gemini 4 Neon",
+      "ジェミニのネオン",
+      "ネオン",
+      "Neon",
+      "Geminiのネオンって何",
+      "Gemini 4 Neon（ネオン）でできること"
+    ],
+    "keywords": [],
+    "answer": [
+      "GoogleのGemini 4 Neonは、複数の資料を照らし合わせ、数字が変化した理由を探る作業に向いています。",
+      "<strong>例えば、売上が伸び悩んでいるとき</strong><br>「直近3か月の客数・客単価・リピート率を比べて。売上に影響した数字と、追加で調べたいことを分けて」",
+      "媒体ごとの広告費と新規予約数の比較、曜日別の空き枠の分析、公開されている近隣店のメニューや口コミの整理にも活用できます。お客様の名前や連絡先を除いた集計表を使いましょう。",
+      "<a href=\"https://support.google.com/googleone/answer/18648722?hl=ja\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Googleの公式案内 ↗</u></a>"
+    ].join("<br><br>"),
+    "related": ["ai-gemini", "ai-carbon", "ai-data", "ai-promotion", "ai-agent-comparison"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
+    "specific": true,
+    "sources": ["https://support.google.com/googleone/answer/18648722?hl=ja"],
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "ai-carbon",
+    "category": "AIエージェント",
+    "title": "Gemini 4 Carbon（カーボン）でできること",
+    "questions": [
+      "Gemini 4 Carbon",
+      "カーボン",
+      "Carbon",
+      "カーボンは何ができるの",
+      "Gemini 4 Carbon（カーボン）でできること"
+    ],
+    "keywords": [],
+    "answer": [
+      "GoogleのGemini 4 Carbonは、複雑な条件を整理し、業務に合わせたプログラムを設計・開発する作業に向いています。",
+      "<strong>例えば、スタッフを1人増やすなら</strong><br>「客単価、施術時間、勤務時間、稼働率、人件費、材料費、固定費を変えて、月の利益を比較できるツールを作って」",
+      "売上管理、スタッフ別の生産性の集計、在庫管理やシフト作成ツールも試作できます。実際に使う前に、手計算と結果が合うか、誰が情報を見られるかを確認します。",
+      "<a href=\"https://support.google.com/googleone/answer/18648722?hl=ja\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Googleの公式案内 ↗</u></a>"
+    ].join("<br><br>"),
+    "related": ["ai-gemini", "ai-neon", "ai-expansion", "ai-staff", "ai-agent-comparison"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
+    "specific": true,
+    "sources": ["https://support.google.com/googleone/answer/18648722?hl=ja"],
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "ai-gemini",
+    "category": "AIエージェント",
+    "title": "GeminiのNeonとCarbonの違いは？",
+    "questions": [
+      "Gemini",
+      "ジェミニ",
+      "NeonとCarbonの違い",
+      "ネオンとカーボンの違い",
+      "Gemini 4",
+      "Gemini Spark",
+      "ジェミニスパーク",
+      "Geminiのタスク",
+      "GeminiのNeonとCarbonの違いは？"
+    ],
+    "keywords": [],
+    "answer": [
+      "売上表を見て「平日の午後はなぜ空くのか」を調べるなら、詳しい分析が得意な<strong>Neon</strong>が候補です。",
+      "「シフトと予約枠を毎月自動で照合する仕組みを作りたい」なら、複雑なプログラム開発を支援する<strong>Carbon</strong>が候補です。",
+      "毎週の調査などを予約する場合は、Geminiの「タスク」を確認しましょう。<a href=\"https://support.google.com/gemini/answer/17094507?hl=ja\" target=\"_blank\" rel=\"noopener noreferrer\"><u>タスクの使い方 ↗</u></a>",
+      "利用できるモデルはアカウントやプランで異なります。<a href=\"https://support.google.com/googleone/answer/18648722?hl=ja\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Googleの公式案内 ↗</u></a>"
+    ].join("<br><br>"),
+    "related": ["ai-neon", "ai-carbon", "ai-chatgpt-gemini", "ai-google-reviews"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
+    "specific": true,
+    "sources": ["https://support.google.com/gemini/answer/17094507?hl=ja", "https://support.google.com/googleone/answer/18648722?hl=ja"],
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "ai-chatgpt-gemini",
+    "category": "AIエージェント",
+    "title": "ChatGPTとGeminiはどちらがいい？",
+    "questions": [
+      "ChatGPTとGeminiの違い",
+      "ChatGPTとGeminiはどちらがいい",
+      "ChatGPTとジェミニの使い分け",
+      "ChatGPTとGeminiはどちらがいい？"
+    ],
+    "keywords": [],
+    "answer": [
+      "投稿文や経営資料の作成には、どちらも使えます。よく行う仕事に合わせて試してみましょう。",
+      "・リールの映像と音声を見ながら改善するなら、ChatGPTの<strong>GPT-6.3 Astra</strong><br>・広告費や予約状況を詳しく分析するなら、Geminiの<strong>Neon</strong><br>・お店専用の業務ツールを作るなら、<strong>Carbon</strong>や<strong>Astra</strong>",
+      "まずは今使っているAIに、いつもの仕事を一つ頼んでみましょう。"
+    ].join("<br><br>"),
+    "related": ["ai-astra", "ai-neon", "ai-carbon", "ai-agent-comparison"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
+    "specific": true,
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "ai-duet",
+    "category": "AIエージェント",
+    "title": "Claude Duet（クロード・デュエット）でできること",
+    "questions": [
+      "Claude Duet",
+      "クロードデュエット",
+      "Claudeドュエット",
+      "デュエット",
+      "クロードデュエットで何ができるの",
+      "Claude Duet（クロード・デュエット）でできること"
+    ],
+    "keywords": [],
+    "answer": [
+      "AnthropicのClaude Duetは、連携したメールやカレンダーを見て、返信待ちや期限の近い仕事を見つけ、準備を進めるAI秘書です。",
+      "<strong>例えば、仕入れ先から値上げの連絡が届いたら</strong><br>「対象商品と新旧の価格、変更日を表にして。分からない点は取引先への質問にまとめて」",
+      "打ち合わせ前の資料整理、会議後の担当と期限の確認、契約更新のチェックにも使えます。自動で進める範囲を確認し、送信や購入はご自身で判断しましょう。",
+      "<a href=\"https://claude.com/ja/changelog/claude-duet-out-of-research-preview\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Anthropicの公式案内 ↗</u></a>"
+    ].join("<br><br>"),
+    "related": ["ai-secretary", "ai-dots", "ai-safe-use", "ai-agent-comparison"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
+    "specific": true,
+    "sources": ["https://claude.com/ja/changelog/claude-duet-out-of-research-preview"],
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "ai-grok",
+    "category": "AIエージェント",
+    "title": "Grok Bot（グロックボット）でできること",
+    "questions": [
+      "Grok Bot",
+      "グロックボット",
+      "グロックポット",
+      "グロックボットって何",
+      "グロックボットは何ができるの",
+      "Grok Bot（グロックボット）でできること"
+    ],
+    "keywords": [],
+    "answer": [
+      "Grok Botは、繰り返す仕事の手順を覚え、決まった時間に実行できます。役割を分けた複数のBotに協力してもらうこともできます。",
+      "<strong>例えば、朝の開店準備に</strong><br>「毎朝8時に今日の予定、未対応のメール、確認が必要な仕事をまとめて。返信は下書きまでにして」",
+      "美容業界のニュースやSNSの傾向を調べる担当、販促案を作る担当、売上を集計する担当に分ける使い方もあります。まずは1件試し、結果を確認してから定期実行を設定します。",
+      "<a href=\"https://docs.grok.com/grok-bot/get-started\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Grokの公式案内 ↗</u></a>"
+    ].join("<br><br>"),
+    "related": ["ai-automation", "ai-dots", "ai-limits", "ai-agent-comparison"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
+    "specific": true,
+    "sources": ["https://docs.grok.com/grok-bot/get-started"],
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "ai-secretary",
+    "category": "AIエージェント",
+    "title": "AIを自分の秘書にしたい",
+    "questions": [
+      "AI秘書",
+      "AIを秘書にしたい",
+      "AIを自分の秘書にしたい",
+      "メールや予定をAIに任せたい"
+    ],
+    "keywords": [],
+    "answer": [
+      "毎朝、今日の予定と返信が必要なメールをまとめるところから始めてみましょう。",
+      "メールから確認漏れを探すなら<strong>Claude Duet</strong>、継続中の仕事を追いかけるなら<strong>dots</strong>、Instagramの保存投稿と予定を活用するなら<strong>Muse</strong>が候補です。",
+      "連携先を必要なものに絞り、まずは「返信は下書きまで」と範囲を決めましょう。"
+    ].join("<br><br>"),
+    "related": ["ai-duet", "ai-dots", "ai-muse", "ai-grok", "ai-limits"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
+    "specific": true,
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "ai-expansion",
+    "category": "AIエージェント",
+    "title": "新規出店の採算を計算したい",
+    "questions": [
+      "新規出店の採算を計算できますか",
+      "AIで新規出店の採算を知りたい",
+      "AIで事業計画を作りたい",
+      "新規出店の採算を計算したい"
+    ],
+    "keywords": [],
+    "answer": [
+      "客単価、施術時間、席数、スタッフの勤務時間から、予約できる枠数と月の売上を試算できます。",
+      "家賃・人件費・材料費・広告費などを入れ、稼働率を変えて黒字になる予約件数を比べます。開業費や採用・研修期間も考え、資金がいつまで持つかを別に確認します。",
+      "予測は前提次第で変わります。物件の見積もりや採用条件と照らし合わせて判断しましょう。"
+    ].join("<br><br>"),
+    "related": ["ai-carbon", "ai-staff", "ai-data"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
+    "specific": true,
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "ai-staff",
+    "category": "AIエージェント",
+    "title": "スタッフの適正人数や教育にAIを使いたい",
+    "questions": [
+      "スタッフの適正人数を計算できますか",
+      "スタッフの教育に使えますか",
+      "AIでスタッフの教育をしたい",
+      "AIで適正人数を計算したい",
+      "スタッフの適正人数や教育にAIを使いたい"
+    ],
+    "keywords": [],
+    "answer": [
+      "曜日ごとの予約数と施術時間から必要な勤務時間を見積もり、休憩・片付け・研修時間を加えて、人数やシフトを比較できます。席数や施術できるメニューの違いも確認します。",
+      "教育には、接客手順を新人向けに書き直し、練習用の会話例や理解度チェックを作る方法があります。現場の責任者が手順を確認してから共有しましょう。"
+    ].join("<br><br>"),
+    "related": ["ai-shifts", "ai-documents", "ai-carbon", "ai-data"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
+    "specific": true,
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "ai-promotion",
+    "category": "AIエージェント",
+    "title": "ホットペッパーやGoogleマップの集客にAIを使いたい",
+    "questions": [
+      "ホットペッパーの掲載内容を改善できますか",
+      "AIでホットペッパーを改善したい",
+      "Googleマップの集客に使えますか",
+      "AIで広告の効果を分析したい",
+      "ホットペッパーやGoogleマップの集客にAIを使いたい"
+    ],
+    "keywords": [],
+    "answer": [
+      "ホットペッパーなら、初めての方が料金・所要時間・対象条件をすぐに見つけられるか確認し、メニュー名やクーポンの説明を整えます。",
+      "Googleマップなら、公開されている口コミからよくある質問を整理し、店舗情報や投稿に反映できます。変更前後の閲覧数と予約数を比べてみましょう。"
+    ].join("<br><br>"),
+    "related": ["ai-google-reviews", "ai-neon", "ai-instagram", "ai-data"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
+    "specific": true,
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "ai-instagram",
+    "category": "AIエージェント",
+    "title": "Instagramの集客にAIを活用したい",
+    "questions": [
+      "Instagramの集客に活用したい",
+      "AIをインスタの集客に使いたい",
+      "AIでInstagramの集客をしたい",
+      "Instagramの集客にAIを活用したい"
+    ],
+    "keywords": [],
+    "answer": [
+      "まず「どのメニューを、どんなお客様に知ってほしいか」を決めます。",
+      "<strong>企画</strong>　Museで保存投稿から色やデザインの傾向を整理。<br><strong>撮影後</strong>　Astraで仕上がりが伝わる場面や字幕を検討。<br><strong>投稿前</strong>　料金・所要時間・予約方法を確認。",
+      "投稿後は、保存数やプロフィールへのアクセス、予約につながった件数を比べましょう。"
+    ].join("<br><br>"),
+    "related": ["ai-muse", "ai-video", "ai-writing", "ai-promotion"],
+    "link": "https://will-next1.github.io/will-next/#contact",
+    "linkText": "AI活用を相談する",
+    "specific": true,
+    "lastVerified": "2026-12-13"
   },
   {
     "id": "ai-agent-comparison",
     "category": "AIエージェント",
-    "title": "どのAIが合う？",
+    "title": "7つのAIの違いと選び方",
     "questions": [
       "どのAIが合う",
       "AIエージェントの比較",
-      "dots",
-      "ドッツ",
-      "Dotsとは",
-      "Dotsとは何ですか",
-      "ドッツとは",
-      "ドッツって何",
-      "ドッツって何ですか",
-      "Grok Bot",
-      "グロックボット",
-      "グロックボットって何",
-      "Gemini Spark",
-      "ジェミニスパーク",
-      "Claude Duet",
-      "クロードデュエット"
+      "私のお店にはどのAIが合う",
+      "結局どのAIを使えばいいの",
+      "7つのAIの違いを知りたい",
+      "AIの使い分け",
+      "おすすめのAIは",
+      "AIエージェントの違い",
+      "AIの比較",
+      "7つのAIの違い",
+      "私のお店にはどのAIが合いますか",
+      "7つのAIの違いと選び方"
     ],
     "keywords": [],
     "answer": [
-      "普段使うアプリと任せたい仕事で選べます。<br>2026年11月24日確認",
-      "<strong>dots（OpenAI）</strong><br>ChatGPTで継続的に進めたい仕事に。定期調査や告知文の下書きに使えます。Proと一部のPlus（順次）、Business・Enterpriseなどで提供（EU・英国・スイスを除く）。<br><a href=\"https://help.openai.com/en/articles/20001530-getting-started-with-your-dot\" target=\"_blank\" rel=\"noopener noreferrer\"><u>OpenAIの公式案内 ↗</u></a>",
-      "<strong>Grok Bot</strong><br>チームで未対応の作業を拾い、SlackやMicrosoft Teamsで進めるのに向いています。チーム共有はTeam・Enterpriseプランが対象。2026年11月11日に1.0を公開。<br><a href=\"https://x.ai/news/grok-bot-1-0\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Grok Botの公式案内 ↗</u></a>",
-      "<strong>Muse（Meta）</strong><br>GmailやGoogleカレンダーでメールや予定を整理。Instagramとも連携。日本では2026年10月23日に提供開始。基本機能の多くを無料で使えます。<br><a href=\"https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Metaの公式案内 ↗</u></a>",
-      "<strong>Gemini Spark（Google）</strong><br>Gmail、Googleドキュメント、スプレッドシートを使う作業に。日本ではGoogle AI Pro・Ultraの契約者が対象です。利用条件は機能によって異なります。<br><a href=\"https://blog.google/intl/ja-jp/company-news/technology/gemini-spark-comes-to-japan/\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Googleの公式案内 ↗</u></a>",
-      "<strong>Claude Duet（Anthropic）</strong><br>メールと予定から今日確認すべきことをまとめ、返信の下書きも作れます。米国の対象者に招待制で試験提供中。<br><a href=\"https://support.claude.com/en/articles/17631495-get-started-with-claude-duet\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Anthropicの公式案内 ↗</u></a>"
+      "<strong>まず、時間を減らしたい仕事を一つ選びましょう。</strong>",
+      "<strong>制作・分析を相談するなら</strong><br>・Astra｜動画や音声の確認、デザイン、ホームページ制作<br>・Neon｜売上・予約状況・広告の分析<br>・Carbon｜在庫管理や利益計算ツールの開発",
+      "<strong>仕事を続けて任せるなら</strong><br>・dots｜定期調査と資料の更新<br>・Claude Duet｜メールと予定から対応漏れを確認<br>・Muse｜Instagramの保存投稿を販促に活用<br>・Grok Bot｜毎朝の報告などを手順化して自動化",
+      "同じ仕事に複数のAIを使えることもあります。まずはお使いのプランで試し、確認や手直しも含めて時間を減らせたか比べてみましょう。"
     ].join("<br><br>"),
-    "related": ["ai-muse", "ai-agent-overview", "ai-agent-salon"],
+    "related": ["ai-astra", "ai-neon", "ai-carbon", "ai-dots", "ai-duet", "ai-muse", "ai-grok", "ai-tool-cost"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "AI活用を相談する",
-    "lastVerified": "2026-11-24",
-    "specific": true
+    "lastVerified": "2026-12-13",
+    "specific": true,
+    "sources": ["https://openai.com/index/introducing-gpt-6-3-astra/", "https://support.google.com/googleone/answer/18648722?hl=ja", "https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/", "https://claude.com/ja/changelog/claude-duet-out-of-research-preview", "https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/", "https://docs.grok.com/grok-bot/get-started"]
   },
   {
     "id": "ai-agent-salon",
@@ -4234,12 +4515,12 @@ const FAQ_DATA = [
     "keywords": [],
     "answer": [
       "毎週くり返す仕事から1つ選ぶと始めやすいです。<br>・Googleの口コミ返信：Geminiで下書きを作り、スタッフが確認して公開<br>・LINEのよくある質問：AIチャットボット(β)で、登録した回答を自動返信<br>・Instagramの告知：空き枠とメニューだけを渡して、文章を3案<br>・スタッフ向けの手順書：ChatGPTで作って共有<br>・売上の集計：月ごとの売上・客数・客単価を表とグラフに",
-      "お客様の名前・連絡先・カルテの内容はAIに入れない進め方を基本にします。料金や予約リンクは、人が確認してから公開します。<br>2026年11月24日確認"
+      "お客様の名前・連絡先・カルテの内容はAIに入れない進め方を基本にします。料金や予約リンクは、人が確認してから公開します。"
     ].join("<br><br>"),
-    "related": ["ai-google-reviews", "ai-line-chatbot", "ai-news", "ai-agent-comparison"],
+    "related": ["ai-google-reviews", "ai-line-chatbot", "ai-instagram", "ai-data", "ai-staff", "ai-agent-comparison"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "AI活用を相談する",
-    "lastVerified": "2026-11-24",
+    "lastVerified": "2026-12-13",
     "specific": true
   },
   {
@@ -4256,65 +4537,53 @@ const FAQ_DATA = [
       "Museで何ができますか",
       "Museの使い方を知りたい",
       "Museをサロンで使いたい",
-      "Museは無料ですか",
       "Museは日本で使えますか",
       "MuseはInstagramとつなげますか",
-      "Muse for Small Businessとは",
-      "MetaのAIエージェント"
+      "MetaのAIエージェント",
+      "Muse（ミューズ）でできること"
     ],
     "keywords": [],
     "answer": [
-      "Muse（ミューズ）は、MetaのパーソナルAIエージェントです。メッセージを送る感覚で頼むと、計画を立てて作業を進め、アプリを閉じた後も続けます。<br>日本では2026年10月23日に提供が始まり、iPhone・Android・muse.ai で使えます。基本機能の多くは無料で、有料プランもあります。",
-      "<strong>日本向けに案内されている主な連携先</strong><br>Gmail、Googleカレンダー、Instagram など。メールのやり取りの管理、予定の調整、Instagramで保存した投稿の活用に使えます。",
-      "<strong>サロンでの使い方の例</strong><br>・問い合わせメールの整理と、返信の下書き<br>・予定の確認と調整<br>・Instagramで保存した参考投稿をもとにした、告知の案づくり",
-      "<strong>安全面</strong><br>メールの送信や購入などは、実行前に本人へ確認する設計です。Museはパスワードや支払い方法を見られないと案内されています。やりとりをAIの学習に使わせない設定もできます。<br>お客様の名前・連絡先・カルテの内容は入れない進め方を基本にします。",
-      "<strong>お店向けの機能について</strong><br>Instagramのプロアカウントの分析、Facebookページ、広告アカウントをつなぎ、投稿や広告の改善案を出す「Muse for Small Business」が、2026年9月29日に発表されています。公式ページでは米国・カナダが対象と案内されており、日本で使えるかは確認できていません。お使いのアプリでご確認ください。",
-      "2026年11月24日確認<br><a href=\"https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Metaの公式案内（日本での提供） ↗</u></a><br><a href=\"https://muse.ai/business\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Muse for Small Businessの公式ページ ↗</u></a>"
+      "Museは、日本でも利用できるMetaのAIエージェントです。Instagram、Gmail、Googleカレンダーなどと連携できます。",
+      "<strong>例えば、次の定額コースの企画に</strong><br>「Instagramに保存した冬のネイル投稿から、よく使われている色と質感をまとめて。来月のテーマを3案考えて」",
+      "保存した投稿の整理、季節のキャンペーン企画、投稿予定の作成、メールや日程の調整にも役立ちます。連携するアプリと共有範囲を確認しましょう。",
+      "<a href=\"https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Metaの公式案内 ↗</u></a>"
     ].join("<br><br>"),
-    "related": ["ai-agent-comparison", "ai-agent-salon", "ai-safe-use"],
+    "related": ["ai-instagram", "ai-secretary", "ai-agent-comparison", "ai-tool-cost"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "AI活用を相談する",
-    "lastVerified": "2026-11-24",
-    "sources": [
-      "https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/",
-      "https://about.fb.com/news/2026/09/introducing-muse-small-business/",
-      "https://muse.ai/business"
-    ],
+    "lastVerified": "2026-12-13",
+    "sources": ["https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/"],
     "specific": true
   },
   {
     "id": "ai-news",
     "category": "AIエージェント",
-    "title": "AIの最新情報（2026年11月）",
+    "title": "最新のAIでできること",
     "questions": [
+      "最新AI",
       "AIの最新情報",
       "AIの最新情報を教えて",
       "最新のAI情報",
       "AIの最新ニュース",
       "AIは最近何が変わりましたか",
       "ChatGPTの最新情報",
-      "ChatGPT Spaceとは",
-      "ChatGPTスペースとは",
-      "GPT-6.2とは",
-      "生成AIの最新動向"
+      "生成AIの最新動向",
+      "最近のAIは何ができるの",
+      "最新のAIでできること"
     ],
     "keywords": [],
     "answer": [
-      "2026年11月の主な動きと、サロンでの使い道です。",
-      "・<strong>ChatGPTの新しいモデル（GPT-6.2）</strong>：11月23日から有料プランに順次。画像の読み取りや、細かい指示への対応が良くなりました。<br>・<strong>ChatGPT Space</strong>：11月20日からPlusに順次。ページやスライドを作り、Spaceを使える人と一緒に編集できます。スタッフ向けの手順書や、販促の進行表に。無料プランの人は開けず、公開リンクも作れません。<br>・<strong>ChatGPTの音声入力</strong>：11月18日から全プラン。話しながら文字になり、10分の上限がなくなりました。閉店後の業務メモや、投稿のネタ出しに。お客様の名前やカルテの内容は話さないでください。<br>・<strong>ChatGPT Images 2.6</strong>：11月4日公開。編集しても細部が崩れにくくなり、短い動き（GIF）も作れます。キャンペーン告知の素材に。施術写真は、実物と違って見えないか確認します。",
-      "・<strong>dots（OpenAI）</strong>：Proに加え、一部のPlusにも順次提供。<br>・<strong>Muse（Meta）</strong>：10月23日に日本で提供開始。Gmail・Googleカレンダー・Instagramなどと連携します。<br>・<strong>Googleビジネスプロフィール×Gemini</strong>：口コミ返信の下書きや、投稿づくりができます。",
-      "機能・料金・提供地域は変わることがあるため、使う時点で各社の公式案内を確認します。<br>2026年11月24日確認<br><a href=\"https://help.openai.com/en/articles/6825453-chatgpt-release-notes\" target=\"_blank\" rel=\"noopener noreferrer\"><u>ChatGPTの公式リリースノート（英語） ↗</u></a>"
+      "お店での使い方を、目的別にご紹介します。<br>2026年12月13日確認",
+      "<strong>動画を見直す・数字を読む・仕組みを作る</strong><br>・GPT-6.3 Astraで、リールの冒頭や字幕を見直す<br>・Gemini 4 Neonで、曜日別の空き枠や広告の効果を分析する<br>・Gemini 4 Carbonで、人件費と利益を試算するツールを作る",
+      "<strong>継続する仕事を任せる</strong><br>dots、Claude Duet、Muse、Grok Botは、調査や予定の確認、投稿の準備などを進めるAIエージェントです。",
+      "利用できる機能はプランや連携先によって異なります。下の質問から、気になるAIを選んでください。"
     ].join("<br><br>"),
-    "related": ["ai-muse", "ai-google-reviews", "ai-line-chatbot", "ai-agent-comparison"],
+    "related": ["ai-agent-comparison", "ai-astra", "ai-neon", "ai-carbon", "ai-dots", "ai-duet", "ai-muse", "ai-grok"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "AI活用を相談する",
-    "lastVerified": "2026-11-24",
-    "sources": [
-      "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
-      "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
-      "https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/",
-      "https://support.google.com/business/answer/17142585?hl=ja"
-    ],
+    "lastVerified": "2026-12-13",
+    "sources": ["https://openai.com/index/introducing-gpt-6-3-astra/", "https://support.google.com/googleone/answer/18648722?hl=ja", "https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/", "https://claude.com/ja/changelog/claude-duet-out-of-research-preview", "https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/", "https://docs.grok.com/grok-bot/get-started"],
     "specific": true
   },
   {
@@ -4329,18 +4598,20 @@ const FAQ_DATA = [
       "口コミの返信をGeminiに任せたい",
       "ビジネスノートブックとは",
       "Googleマップの投稿をAIで作りたい",
-      "Geminiでお店の情報を更新できますか"
+      "Geminiでお店の情報を更新できますか",
+      "Geminiで口コミ返信",
+      "Googleマップの口コミ返信・投稿をAIで作りたい"
     ],
     "keywords": [],
     "answer": [
-      "Googleビジネスプロフィール（Googleマップの店舗情報）をGeminiにつなぐと、会話形式で次のことができます。<br>・口コミへの返信の下書き<br>・口コミの傾向の要約<br>・最新情報や特典の投稿づくり、公開日の予約<br>・営業時間などの更新、表示回数や検索キーワードの確認",
+      "Googleマップの店舗情報をGeminiに接続すると、店舗情報をまとめた「ビジネス ノートブック」で次の作業ができます。<br>・口コミへの返信の下書き<br>・口コミの傾向の要約<br>・最新情報や特典の投稿づくり、公開日の予約<br>・営業時間などの更新、表示回数や検索キーワードの確認",
       "<strong>使う条件</strong><br>オーナー確認済みのプロフィールを1つだけ管理していること、個人のGoogleアカウントでGemini（gemini.google.com）を使うこと、18歳以上であることが条件です。また、Geminiの設定で「履歴」をオンにしておく必要があります。",
-      "返信や投稿は、料金・日付・お客様の状況に合っているか、人が確認してから公開します。<br>2026年11月24日確認<br><a href=\"https://support.google.com/business/answer/17142585?hl=ja\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Googleの公式ヘルプ ↗</u></a>"
+      "返信や投稿は、料金・日付・お客様の状況に合っているか、人が確認してから公開します。<br>2026年12月13日確認<br><a href=\"https://support.google.com/business/answer/17142585?hl=ja\" target=\"_blank\" rel=\"noopener noreferrer\"><u>Googleの公式ヘルプ ↗</u></a>"
     ].join("<br><br>"),
-    "related": ["salon-reviews", "salon-meo", "ai-safe-use", "ai-price"],
+    "related": ["ai-promotion", "salon-reviews", "salon-meo", "ai-safe-use"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "AI活用を相談する",
-    "lastVerified": "2026-11-24",
+    "lastVerified": "2026-12-13",
     "sources": ["https://support.google.com/business/answer/17142585?hl=ja"],
     "specific": true
   },
@@ -4357,18 +4628,19 @@ const FAQ_DATA = [
       "LINEの問い合わせ対応を自動化したい",
       "LINE公式アカウントでAIは使えますか",
       "LINEのAIチャットボットはいくらですか",
-      "チャットProオプションとは"
+      "チャットProオプションとは",
+      "LINE公式アカウントのAI自動返信"
     ],
     "keywords": [],
     "answer": [
-      "LINE公式アカウントの「AIチャットボット(β)」は、お客様からのチャットをAIが読み取り、お店が登録したQ&Aから合う回答を自動で返す機能です。AIが自由に文章を作るのではなく、登録した回答から選びます。",
+      "LINE公式アカウントの「AIチャットボット(β)」は、お客様からのチャットをAIが読み取り、お店が登録したQ&Aから合う回答を自動で返す機能です。",
       "サロンなら「予約は必要？」「キャンセルは？」「駐車場は？」など、よく届く質問に営業時間外でも返せます。",
-      "Q&Aの登録と動作確認は、どのアカウントでも試せます。お客様へ実際に自動返信するには「チャットProオプション」（公式案内では月額3,000円・税別）が必要です。設定はパソコンの管理画面から行います。業種によっては使えない場合があります。料金・提供条件は、申し込み時に公式案内で確認します。<br>2026年11月24日確認<br><a href=\"https://www.lycbiz.com/jp/column/line-official-account/service-information/ai-chatbot/\" target=\"_blank\" rel=\"noopener noreferrer\"><u>LINEヤフーの公式案内 ↗</u></a>"
+      "Q&Aの登録と動作確認は、どのアカウントでも試せます。お客様へ実際に自動返信するには「チャットProオプション」（公式案内では月額3,000円・税別）が必要です。設定はパソコンの管理画面から行います。業種によっては使えない場合があります。料金・提供条件は、申し込み時に公式案内で確認します。<br>2026年12月13日確認<br><a href=\"https://www.lycbiz.com/jp/column/line-official-account/service-information/ai-chatbot/\" target=\"_blank\" rel=\"noopener noreferrer\"><u>LINEヤフーの公式案内 ↗</u></a>"
     ].join("<br><br>"),
     "related": ["salon-line", "ai-booking", "ai-safe-use", "ai-price"],
     "link": "https://will-next1.github.io/will-next/#contact",
     "linkText": "AI活用を相談する",
-    "lastVerified": "2026-11-24",
+    "lastVerified": "2026-12-13",
     "sources": ["https://www.lycbiz.com/jp/column/line-official-account/service-information/ai-chatbot/"],
     "specific": true
   },

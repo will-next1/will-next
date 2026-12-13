@@ -107,6 +107,23 @@ function routeFaqIntent(q) {
     // 管理者が用意した具体的な質問は、広いカテゴリーの案内より優先する。
     const specific = faqData.filter(f => f.specific && f.questions.some(question => normalizeText(question) === q));
     if (specific.length) return result(...specific.map(f=>f.id));
+    // 当サイトの対策と、診断サービス・外部AIの相談を区別する。
+    const ourSite = /(?:この|ここの|当|御社の?|貴社の?|そちらの?|ウィルネクストの?)(?:ホームページ|チャット|サイト)|ウィルネクスト|^(?:会社|御社|貴社|そちら)(?:の|は)/.test(q);
+    const chatPrivacy = /チャット|チャットボット|チャットポット|入力した(?:内容|情報|データ)|質問(?:文|内容|は|が)/.test(q)
+        && /安全|セキュリティ|履歴|保存|残る|残り|記録|外部|送信|送り|送ら|送る|漏れ|漏えい|漏洩|個人情報|学習/.test(q);
+    const externalTool = /chatgpt|gemini|ジェミニ|claude|クロード|line|(^|[^a-z])ai(?![a-z])/.test(q) || AI_PRODUCT_NAMES.some(([,pattern]) => pattern.test(q));
+    const security = /サイバー|不正アクセス|ハッキング|セキュリティ|安全|暗号化|https|ssl|ウイルス対策|情報漏|個人情報|プライバシー|改ざん/.test(q);
+    // 制作を依頼するサイトと、いま閲覧中のサイトを分ける。
+    const production = /制作|作って|作る|作った|作られ|納品|静的|(?:99|66),?000円/.test(q);
+    if (/静的(?:な)?ホームページ/.test(q) && /メリット|利点|特長|特徴|仕組み|とは|なぜ|どうして/.test(q)) return result('website-security');
+    if (security && !chatPrivacy && !/診断|このホームページ|当ホームページ|他社|他店/.test(q)
+        && (production || (!ourSite && !externalTool && /ホームページ/.test(q)))) return result('website-security');
+    if (ourSite && (security || chatPrivacy) && !/診断項目|裏側診断/.test(q)) return result('site-security');
+    if (externalTool && /情報漏|個人情報|機密|セキュリティ|サイバー攻撃/.test(q) && !/診断/.test(q)) return result('ai-safe-use');
+    if (!/診断|チェック項目|他社|他店/.test(q) && !externalTool) {
+        if (chatPrivacy || /サイバー(?:攻撃|対策|セキュリティ)|ホームページの安全性|セキュリティ対策|情報漏[え洩れ]|不正アクセス/.test(q)) return result('site-security');
+        if (/^(?:安全性|安全|個人情報|セキュリティ|https|ssl|プライバシー|ウイルス対策)(?:は|について|ですか|は大丈夫ですか)?$/.test(q)) return result('site-security');
+    }
     const latestAi = routeLatestAiTopic(q);
     if (latestAi) return result(latestAi);
     const service = routeServiceIntent(q);
@@ -210,22 +227,65 @@ function routeFaqIntent(q) {
     return null;
 }
 
-// 2026年11月に追加した回答（Muse・Googleの口コミ返信・LINEのAI自動返信・AIの最新情報）へ案内する。
-// 既存の回答に当てはまる質問は変えないよう、名前や用途がはっきりした質問だけを拾う。
+// 製品名は入力の揺れを吸収し、料金・安全性・個別の用途を先に判定する。
+const AI_PRODUCT_NAMES = [
+    ['ai-astra', /astra|アストラ|(?:gpt|ジーピーティー)[-‐‑–]?6\.3(?!\d)/],
+    ['ai-neon', /neon|ネオン/],
+    ['ai-carbon', /carbon|カーボン/],
+    ['ai-dots', /(?:^|[^a-z]|chatgpt)dots?(?![a-z])|ドッツ|ドット(?!絵|コム|ネット|ジェイピー)/],
+    ['ai-duet', /duet|[デド][ュユ]エット|デュエト/],
+    ['ai-muse', /(?:^|[^a-z]|meta)muse(?![a-z])|ミューズ/],
+    ['ai-grok', /grok(?:bot|pot|ボット|ポット)?|グロッ?ク(?:bot|[ボポ]ッ?ト)?/]
+];
+
 function routeLatestAiTopic(q) {
-    if (/(^|[^a-z])muse(?![a-z])|ミューズ/.test(q)) {
-        if (/顧客情報|顧客データ|お客様の情報|個人情報|機密/.test(q)) return 'ai-safe-use';
-        if (/違い|比較|使い分け|どっち|どちら|どれが/.test(q)) return 'ai-agent-comparison';
-        return 'ai-muse';
-    }
-    if (/このチャット|ここのチャット|ホームページ|診断/.test(q)) return null;
-    const namesAi = /(^|[^a-z])ai(?![a-z])|chatgpt|gemini|ジェミニ/.test(q);
+    if (/このチャット|ここのチャット|診断|ネオン(?:カラー|ネイル|看板)|カーボン(?:紙|素材|ニュートラル)/.test(q)) return null;
+    const products = AI_PRODUCT_NAMES.filter(([,pattern]) => pattern.test(q)).map(([id]) => id);
+    const gemini = /gemini|ジェミニ/.test(q);
+    const chatgpt = /chatgpt|チャッピー/.test(q);
+    const namesAi = products.length || gemini || chatgpt || /(^|[^a-z])ai(?![a-z])|claude|クロード/.test(q);
+    const asksPrice = /料金|いくら|有料|無料|月額|利用料|金額/.test(q);
+    if (namesAi && /顧客情報|顧客データ|お客様の情報|個人情報|機密|安全性|カルテ|プライバシー|クレジットカード|カード番号/.test(q)) return 'ai-safe-use';
     if (/line/.test(q) && /チャットボット|チャットproオプション|自動返信|自動応答|自動で(?:返|答|回答)/.test(q)) return 'ai-line-chatbot';
-    if (/gemini|ジェミニ/.test(q) && /口コミ|クチコミ|レビュー|ビジネスプロフィール|ビジネスノートブック/.test(q)) return 'ai-google-reviews';
-    if (namesAi && /google|グーグル|マップ/.test(q) && /口コミ|クチコミ|レビュー|ビジネスプロフィール/.test(q)) return 'ai-google-reviews';
-    if (/^最新(?:の)?ai(?:は何(?:ですか|でしょうか))?$/.test(q)) return 'ai-news';
+    if ((gemini || (namesAi && /google|グーグル|マップ/.test(q))) && /口コミ|クチコミ|レビュー|ビジネスプロフィール|ビジネスノートブック/.test(q)) return 'ai-google-reviews';
+    if (namesAi && /ホームページ/.test(q) && asksPrice) {
+        if (/作る|作り|作れ|制作/.test(q) && !/ツール|利用料|サポート|講座/.test(q)) return 'website-price';
+        return null;
+    }
+    if (/^(?:どの|どんな)aiエージェントが(?:ある|ありますか)/.test(q)) return 'ai-agent-comparison';
+    if (/^(?:ai|生成ai)(?:の)?(?:最新|比較|使い分け)(?:は|を教えて)?$/.test(q)) return /最新/.test(q) ? 'ai-news' : 'ai-agent-comparison';
+    if (products.length && /著作権|商用利用/.test(q)) return 'ai-rights';
+    if (products.includes('ai-dots') && /無料プラン|利用条件|使える条件|誰でも|表示され|使えない|利用できない|スマホ|スマートフォン|電源|パソコン.*(切|オフ)/.test(q)) return 'ai-dots-access';
+    if (asksPrice && (products.length || gemini || /claude|クロード|aiエージェント|ai.*料金.*比較|ai.*月額/.test(q)) && !/競合|他店|料金表/.test(q)) {
+        return /サポート|講座|導入支援|教わる/.test(q) ? 'ai-price' : 'ai-tool-cost';
+    }
+    if (products.length > 2) return 'ai-agent-comparison';
+    if ((chatgpt || products.includes('ai-astra')) && (gemini || products.some(id => ['ai-neon','ai-carbon'].includes(id)))) return 'ai-chatgpt-gemini';
+    if (products.length === 2 && products.includes('ai-neon') && products.includes('ai-carbon')) return 'ai-gemini';
+    if (products.length > 1 || /どのai|おすすめのai|aiのおすすめ|7つのai|aiエージェント.*(?:比較|違い|選び|どれ)|ai.*(?:どれがいい|どれを選|どれがおすすめ|どれがオススメ)/.test(q)) return 'ai-agent-comparison';
+    if (products.length && /比較|違い|使い分け|どっち|どちら/.test(q) && !/競合|店舗|他店|売上|資料|前週|前月/.test(q)) {
+        if (/codex|work|コーデックス/.test(q) || (chatgpt && products.includes('ai-dots'))) return 'ai-tool-choice';
+        return gemini ? 'ai-gemini' : 'ai-agent-comparison';
+    }
+    // dotsには停止・外部接続などの専用回答がある。
+    if (products.length && products[0] !== 'ai-dots') return products[0];
+    if (/^(?:chatgpt)?dots?(?:とは|って何|は)?$/.test(q)) return 'ai-dots';
+    if (gemini) return 'ai-gemini';
+    if (/^(?:ai|生成ai)(?:には|に|で)?(?:何ができる|なにができる)(?:の|のですか|んですか|か)?$/.test(q)) return 'ai-support-about';
+    if (/^(?:最新(?:の)?ai|最近のai)|aiの?最新|新しいai/.test(q) && !/調べ|調査|収集|競合|他店|検索/.test(q)) return 'ai-news';
     if (namesAi && /最新(?:情報|ニュース|動向|の動き)|新機能|ニュース|アップデート/.test(q) && !/調べ|調査|収集|競合|他店|検索/.test(q)) return 'ai-news';
-    if (namesAi && /音声入力/.test(q) && !/議事録|文字起こし|会議|打ち合わせ/.test(q)) return 'ai-news';
+    if (namesAi && /音声入力/.test(q)) return 'ai-meeting';
+    if (/^(?:インスタ|instagram|リール).*(?:動画|リール).*分析/.test(q)) return 'ai-video';
+    if (namesAi && !asksPrice) {
+        if (/どこまで.*任せ|任せ.*どこまで/.test(q) && !products.length) return 'ai-limits';
+        if (/秘書/.test(q) && !products.length) return 'ai-secretary';
+        if (/新規出店|出店.*採算|事業計画/.test(q)) return 'ai-expansion';
+        if (/適正人数|スタッフ.*(?:教育|研修|必要人数)/.test(q)) return 'ai-staff';
+        if (/決算書|経営相談|経営.*分析/.test(q)) return 'ai-data';
+        if (/ホットペッパー|googleマップ.*集客|広告.*効果.*分析/.test(q)) return 'ai-promotion';
+        if (/(?:instagram|インスタ).*(?:集客|活用)/.test(q) && !/動画|リール|集客.*(?:効果|上が|増)/.test(q)) return 'ai-instagram';
+        if (/ホームページ/.test(q) && /作れ|作りたい|作る|制作/.test(q)) return 'ai-website-tools';
+    }
     return null;
 }
 
@@ -467,7 +527,7 @@ function routeAiWorkTopic(q, explicitAi) {
     if (explicitAi && /効果|何時間|どれくらい.*(時間|減ら|時短)|集客.*(増|改善|上が)|必ず.*(売上|集客)|売上.*(予測|上が|増)/.test(q)) return 'ai-effect';
     if (explicitAi && /できない|苦手なこと|任せてはいけない|間違えません|放置|だけで全部/.test(q)) return 'ai-limits';
     if (explicitAi && /スマホ|スマートフォン|パソコン.*(必要|なく|ない|なし)/.test(q)) return 'ai-mobile';
-    if (explicitAi && /何.*準備|始め方|どう頼|何から始め|プロンプト|何を相談|お店に合う.*活用/.test(q)) return 'ai-getting-started';
+    if (explicitAi && /何.*準備|始める準備|始め方|頼み方|どう頼|何から始め|プロンプト|何を相談|お店に合う.*活用/.test(q)) return 'ai-getting-started';
     if (/議事録|文字起こし|音声.*(文章|文字)|会議.*(まとめ|メモ|決定)|打ち合わせ.*(メモ|整理)/.test(q)) return 'ai-meeting';
     if (/翻訳|英訳|和訳|外国人向け|多言語|外国語|メニュー.*英語|英語.*(お客様|返信|案内)|中国語.*案内/.test(q)) return 'ai-translation';
     if (/動画|リール|字幕|ショート動画/.test(q) && (explicitAi || /作り|作れ|作る|制作|台本|構成|付け|相談|編集|大変/.test(q))) return 'ai-video';
@@ -495,6 +555,8 @@ function searchFollowUp(q, lastFaqId) {
             : candidates.length ? {type:'ambiguous',candidates} : null;
     };
     if (last.id.startsWith('ai-')) {
+        if (/^(?:有料|無料)(?:は|ですか|なの|で使える|で使えますか)?$/.test(q)) return result('ai-tool-cost');
+        if (/^(?:どれがいい|違いは|比較したい|使い分けは|ほかのaiは)$/.test(q)) return result('ai-agent-comparison');
         const shortTopics = {動画:'ai-video',リール:'ai-video',議事録:'ai-meeting',文字起こし:'ai-meeting',翻訳:'ai-translation',チラシ:'ai-flyer',予約管理:'ai-booking',シフト:'ai-shifts',請求書:'ai-invoices',経理:'ai-bookkeeping',スマホ:'ai-mobile',準備:'ai-getting-started'};
         const short = q.match(/^(動画|リール|議事録|文字起こし|翻訳|チラシ|予約管理|シフト|請求書|経理|スマホ|準備)(は|も|では|でも|はどう|はできる|もできる|もできますか|でもできますか|はどうですか)?$/);
         if (short) return {...result(shortTopics[short[1]]), contextFaqId:shortTopics[short[1]]};
@@ -508,7 +570,7 @@ function searchFollowUp(q, lastFaqId) {
     if (/^(それ|これ|そのプラン|そのサービス)?(は|の)?(料金|金額|いくら)(は|ですか|なの|になりますか|を教えて|かかる|かかりますか)?$/.test(q)) {
         if (last.id.startsWith('instagram-') || last.id === 'salon-instagram') return result('instagram-price');
         if (['consultation-free','salon-self-check','website-lesson'].includes(last.id)) return result(last.id);
-        if (['ai-dots','ai-dots-access','ai-work','ai-website-tools','ai-tool-cost'].includes(last.id)) return result('ai-tool-cost');
+        if (last.category === 'AIエージェント' || ['ai-dots','ai-dots-access','ai-work','ai-website-tools','ai-tool-cost'].includes(last.id)) return result('ai-tool-cost');
         if (last.id.startsWith('audit-')) return result('audit-price');
         if (['website-extra-cost','website-after-fix','website-after-management','website-domain-hosting'].includes(last.id)) return result(last.id);
         if (['website-renewal','website-trouble'].includes(last.id)) return result('website-renewal');
@@ -539,6 +601,29 @@ function searchAnswer(query, currentCategory = null, lastFaqId = null) {
 
     if (/^(こんにちは|こんばんは|おはようございます|はじめまして|よろしくお願いします)$/.test(normQuery)) return {type:'message',text:'こんにちは。ホームページ制作、サロンの集客・経営相談、AI活用についてご案内します。今いちばん知りたいことをお知らせください。'};
     if (/^(ありがとう|ありがとうございます|助かりました|了解|わかりました|分かりました)$/.test(normQuery)) return {type:'message',text:'ありがとうございます。ほかに気になることがあれば続けてご質問ください。個別のご相談は「問い合わせる」からお進みいただけます。'};
+    if ((currentCategory === 'ホームページ制作' || lastFaqId === 'site-security')
+        && /^(?:なぜ|どうして|なんで)(?:安全|強い|サイバー攻撃に強い)(?:なの|の|のですか|なのですか|なんですか|ですか)?$/.test(normQuery)) {
+        return {type:'found', faq:findFaqById(lastFaqId === 'site-security' ? 'site-security' : 'website-security')};
+    }
+    if ((currentCategory === 'ホームページ制作' || lastFaqId?.startsWith('website-'))
+        && /^(?:サイバー攻撃|サイバーセキュリティ|セキュリティ|安全性|安全|不正アクセス|暗号化|https|ssl)(?:の?対策|に強い)?(?:は|は大丈夫|ですか|は大丈夫ですか|について)?$/.test(normQuery)) {
+        return {type:'found', faq:findFaqById('website-security')};
+    }
+    if (currentCategory === 'AIエージェント' || lastFaqId?.startsWith('ai-')) {
+        // 省略した聞き返しだけを引き継ぎ、別サービス名のある質問は通常の検索に回す。
+        const toolContext = currentCategory === 'AIエージェント' || ['ai-dots','ai-dots-access','ai-dots-control','ai-tool-cost','ai-work','ai-website-tools'].includes(lastFaqId);
+        if (/^(?:個人情報|顧客情報|顧客データ|カルテ|プライバシー|安全|セキュリティ)(?:は|は大丈夫|は大丈夫ですか|ですか|について)?$/.test(normQuery)) return {type:'found', faq:findFaqById('ai-safe-use')};
+        if (/^(?:どっち|どちら|どれ)が(?:いい|おすすめ|オススメ)(?:の|ですか|のですか)?$/.test(normQuery)) {
+            const id = ['ai-chatgpt-gemini','ai-gemini'].includes(lastFaqId) ? lastFaqId : 'ai-agent-comparison';
+            return {type:'found', faq:findFaqById(id)};
+        }
+        if (toolContext && /^(?:それ|これ)?(?:の|は)?(?:月額(?:料金)?|毎月|月に|月|利用料|導入料金|料金|金額)(?:は|が)?(?:いくら|どのくらい|どれくらい)?(?:ですか|なの|かかる|かかりますか|必要ですか|を教えて)?$/.test(normQuery)) return {type:'found', faq:findFaqById('ai-tool-cost')};
+        if (!lastFaqId && /^(?:料金|いくら)(?:は|ですか)?$/.test(normQuery)) return {type:'found',faq:findFaqById('ai-tool-cost')};
+        const topics = {秘書:'ai-secretary',経営:'ai-data',経営分析:'ai-data',売上分析:'ai-data',自動化:'ai-automation',安全性:'ai-safe-use',比較:'ai-agent-comparison',集客:'ai-promotion',料金比較:'ai-tool-cost',予約:'ai-booking',最新:'ai-news'};
+        const topic = topics[normQuery.replace(/は$/, '')];
+        if (typeof topic === 'string') return {type:'found', faq:findFaqById(topic)};
+        if (/^(?:月額料金|利用料|月額)(?:は|はいくら|はいくらですか|はどれくらい必要ですか)?$/.test(normQuery)) return {type:'found',faq:findFaqById('ai-tool-cost')};
+    }
     const followUp = searchFollowUp(normQuery, lastFaqId);
     if (followUp) return { ...followUp, contextFaqId: followUp.contextFaqId || lastFaqId };
 
@@ -548,6 +633,9 @@ function searchAnswer(query, currentCategory = null, lastFaqId = null) {
     const candidates = [];
 
     for (const faq of faqData) {
+        // 美容・素材の語に含まれる製品名を部分一致で拾わない。
+        if (faq.id === 'ai-neon' && /ネオン(?:カラー|ネイル|看板)/.test(normQuery)) continue;
+        if (faq.id === 'ai-carbon' && /カーボン(?:紙|素材|ニュートラル)/.test(normQuery)) continue;
         let score = 0;
         let exactMatch = false;
 
