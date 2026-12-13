@@ -87,12 +87,50 @@ function normalizeText(text) {
     normalized = normalized.replace(/ヶ月|ケ月|箇月|カ月/g, "か月");
     normalized = normalized.replace(/[？?。！!\s]/g, "");
 
+    // 制作プランの金額表記をそろえる（例 6万6千円、６万６０００円、6.6万円）。
+    normalized = normalized.replace(/(?<![\d.])(?:6万(?:6千|6000)|6\.6万|六万六千)(?![\d万千])/g, '66000')
+        .replace(/(?<![\d.])(?:9万(?:9千|9000)|9\.9万|九万九千)(?![\d万千])/g, '99000');
     return normalized;
+}
+
+// 業種と移動先は固定し、入力された文字列をHTMLやURLに入れない。
+const WEBSITE_SAMPLES = [
+    [/福祉|介護|デイサービス|老人ホーム|高齢者|こもれび/, '福祉施設', 'sample-komorebi', 'デイサービス「こもれび」では、施設での一日を写真で伝え、見学の相談へ案内しています。'],
+    [/ビストロ|bistroverde/, 'ビストロ', 'sample-bistro-verde', '「Bistro Verde」では、店内や料理の写真と一緒に、席を予約するボタンを配置しています。'],
+    [/カフェ|喫茶/, 'カフェ', 'sample-cafe'],
+    [/パン屋|ベーカリー/, 'ベーカリー', 'sample-bakery'],
+    [/焼肉|焼き肉/, '焼肉店', 'sample-yakiniku'],
+    [/飲食|レストラン|料理店|イタリアン/, '飲食店', 'samples-food'],
+    [/ネイル/, 'ネイルサロン', 'sample-nail'],
+    [/まつげ|まつ毛|マツエク|アイラッシュ/, 'アイラッシュサロン', 'sample-eyelash'],
+    [/エステ/, 'エステサロン', 'sample-esthetic'],
+    [/美容室|美容院|ヘアサロン/, '美容室', 'sample-hair'],
+    [/美容|サロン/, '美容サロン', 'samples-beauty'],
+    [/整体院|整体/, '整体院', 'sample-seitai'],
+    [/企業|法人|会社|施設/, '企業・施設', 'samples-business']
+];
+
+function websiteSampleAnswer(q, followUp = false) {
+    const sampleRequest = /サンプル|制作例|制作事例|制作実績|デザイン例|見本|作例|ホームページの?例/.test(q);
+    if (!sampleRequest && !followUp && !/^(?:こもれび|bistroverde)(?:を見たい)?$/.test(q)) return null;
+    if (/料金|いくら|利用料|インスタ|instagram|チラシ|動画|ロゴ|名刺|診断/.test(q)) return null;
+    const sample = WEBSITE_SAMPLES.find(([pattern]) => pattern.test(q));
+    if (!sample) return null;
+    const [pattern, label, anchor, description] = sample;
+    if (!sampleRequest && !/^(?:系|事業(?:所|系)?|施設|店|サロン|向け)?(?:は|も|のも|を)?(?:見たい|ありますか|どうですか)?$/.test(q.replace(pattern, ''))) return null;
+    const base = findFaqById('website-samples');
+    return {type:'found', faq:{
+        ...base,
+        title: label + 'のホームページ制作例',
+        answer: (description || label + '向けのデザイン見本をご覧いただけます。') + '<br><br>画像を押すと、パソコン版とスマホ版を拡大して見られます。',
+        link: base.link.replace('#works', '#' + anchor),
+        linkText: anchor === 'sample-komorebi' ? 'デイサービス「こもれび」を見る' : label + 'の制作例を見る'
+    }};
 }
 
 // 料金や診断は、共通語の一致数よりも質問中のサービス名を優先する。
 // 文脈だけで別サービスの金額・納期を断定しない。
-function routeFaqIntent(q) {
+function routeFaqIntent(q, lastFaqId) {
     const result = (...ids) => {
         const candidates = ids.map(findFaqById).filter(Boolean);
         if (!candidates.length) return { type: 'none' };
@@ -124,6 +162,8 @@ function routeFaqIntent(q) {
         if (chatPrivacy || /サイバー(?:攻撃|対策|セキュリティ)|ホームページの安全性|セキュリティ対策|情報漏[え洩れ]|不正アクセス/.test(q)) return result('site-security');
         if (/^(?:安全性|安全|個人情報|セキュリティ|https|ssl|プライバシー|ウイルス対策)(?:は|について|ですか|は大丈夫ですか)?$/.test(q)) return result('site-security');
     }
+    const sample = websiteSampleAnswer(q, lastFaqId === 'website-samples');
+    if (sample) return sample;
     const latestAi = routeLatestAiTopic(q);
     if (latestAi) return result(latestAi);
     const service = routeServiceIntent(q);
@@ -609,6 +649,11 @@ function searchAnswer(query, currentCategory = null, lastFaqId = null) {
         && /^(?:サイバー攻撃|サイバーセキュリティ|セキュリティ|安全性|安全|不正アクセス|暗号化|https|ssl)(?:の?対策|に強い)?(?:は|は大丈夫|ですか|は大丈夫ですか|について)?$/.test(normQuery)) {
         return {type:'found', faq:findFaqById('website-security')};
     }
+    const planContext = ['website-price','website-plan-choice'].includes(lastFaqId)
+        || (!lastFaqId && currentCategory === 'ホームページ制作');
+    if (planContext && /^(?:(?:私|自分|うち)には?)?(?:(?:どっち|どちら|どれ)(?:のプラン)?(?:が|を)?(?:いい|良い|おすすめ|オススメ|合う|合います|向いています|選べばいい|選ぶべき)?|違いは|何が違う|どう違う|おすすめは|比較したい)(?:の|ですか|のですか|か)?$/.test(normQuery)) {
+        return {type:'found', faq:findFaqById('website-plan-choice')};
+    }
     if (currentCategory === 'AIエージェント' || lastFaqId?.startsWith('ai-')) {
         // 省略した聞き返しだけを引き継ぎ、別サービス名のある質問は通常の検索に回す。
         const toolContext = currentCategory === 'AIエージェント' || ['ai-dots','ai-dots-access','ai-dots-control','ai-tool-cost','ai-work','ai-website-tools'].includes(lastFaqId);
@@ -627,7 +672,7 @@ function searchAnswer(query, currentCategory = null, lastFaqId = null) {
     const followUp = searchFollowUp(normQuery, lastFaqId);
     if (followUp) return { ...followUp, contextFaqId: followUp.contextFaqId || lastFaqId };
 
-    const routed = routeFaqIntent(normQuery);
+    const routed = routeFaqIntent(normQuery, lastFaqId);
     if (routed) return routed;
 
     const candidates = [];

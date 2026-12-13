@@ -39,18 +39,44 @@ document.addEventListener("DOMContentLoaded", function () {
   const filterButtons = document.querySelectorAll("[data-filter]");
   const sampleCards = document.querySelectorAll("[data-category]");
 
+  function selectFilter(button) {
+    const filter = button.dataset.filter;
+    filterButtons.forEach(function (item) {
+      item.classList.toggle("is-active", item === button);
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    sampleCards.forEach(function (card) {
+      card.hidden = filter !== "all" && card.dataset.category !== filter;
+    });
+  }
+
   filterButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-      const filter = button.getAttribute("data-filter");
-      filterButtons.forEach(function (item) {
-        item.classList.toggle("is-active", item === button);
-        item.setAttribute("aria-pressed", item === button ? "true" : "false");
-      });
-      sampleCards.forEach(function (card) {
-        card.hidden = filter !== "all" && card.getAttribute("data-category") !== filter;
-      });
+      selectFilter(button);
+      // 絞り込みを手で変えた後も、同じチャットのリンクを再度開けるようにする。
+      if (/^#(?:samples?-|works$)/.test(location.hash)) {
+        history.replaceState(history.state, "", location.href.split("#")[0]);
+      }
     });
   });
+
+  function showLinkedSamples() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    if (target.matches("[data-filter]")) {
+      selectFilter(target);
+    } else if (target.id === "works" || target.matches(".sample-card")) {
+      selectFilter(document.querySelector('[data-filter="all"]'));
+    } else {
+      return;
+    }
+    target.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+
+  if (filterButtons.length) {
+    window.addEventListener("hashchange", showLinkedSamples);
+    showLinkedSamples();
+  }
 
   const modal = document.querySelector("[data-image-modal]");
   const modalImage = document.querySelector("[data-modal-image]");

@@ -269,12 +269,12 @@
         </div>
         <div class="mt-8 flex flex-wrap justify-center gap-2" role="group" aria-label="サンプルカテゴリー">
           <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">すべて</button>
-          <button type="button" class="filter-button" data-filter="beauty" aria-pressed="false">美容サロン</button>
-          <button type="button" class="filter-button" data-filter="food" aria-pressed="false">飲食店</button>
-          <button type="button" class="filter-button" data-filter="business" aria-pressed="false">企業・施設</button>
+          <button type="button" class="filter-button" id="samples-beauty" data-filter="beauty" aria-pressed="false">美容サロン</button>
+          <button type="button" class="filter-button" id="samples-food" data-filter="food" aria-pressed="false">飲食店</button>
+          <button type="button" class="filter-button" id="samples-business" data-filter="business" aria-pressed="false">企業・施設</button>
         </div>
         <div class="mt-10 grid md:grid-cols-3 gap-5">
-          <article class="sample-card" data-category="beauty">
+          <article class="sample-card" id="sample-nail" data-category="beauty">
             <button type="button" class="sample-button" data-sample-image aria-label="ネイルサロン LUMIÈREのサンプルを拡大"><img src="../images/samples-20260812/thumbs/nail-lumiere.webp" data-full-image="../images/samples-20260812/nail-lumiere.webp" alt="上品なベージュを基調としたネイルサロンのパソコン・スマートフォン対応ホームページサンプル" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">ネイルサロン｜LUMIÈRE</p><p class="text-xs text-[#6B7888] mt-1">上品でやわらかな世界観を端末ごとに表現</p></div>
           </article>
@@ -294,7 +294,7 @@
             <button type="button" class="sample-button" data-sample-image aria-label="ネイルサロン KAGEのサンプルを拡大"><img src="../images/samples-20260812/thumbs/nail-kage.webp" data-full-image="../images/samples-20260812/nail-kage.webp" alt="黒を基調に個性的なネイルを見せるネイルサロンのホームページサンプル" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">ネイルサロン｜KAGE</p><p class="text-xs text-[#6B7888] mt-1">ダークトーンで個性と世界観を演出</p></div>
           </article>
-          <article class="sample-card" data-category="beauty">
+          <article class="sample-card" id="sample-eyelash" data-category="beauty">
             <button type="button" class="sample-button" data-sample-image aria-label="アイラッシュサロン LILAS EYEのサンプルを拡大"><img src="../images/samples-20260812/thumbs/eyelash-lilas.webp" data-full-image="../images/samples-20260812/eyelash-lilas.webp" alt="目元デザインを比較しやすく配置したアイラッシュサロンのホームページサンプル" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">アイラッシュサロン｜LILAS EYE</p><p class="text-xs text-[#6B7888] mt-1">目元デザインを比較しやすい構成</p></div>
           </article>
@@ -310,7 +310,7 @@
             <button type="button" class="sample-button" data-sample-image aria-label="フェイシャルサロンのサンプルを拡大"><img src="../images/samples-20260812/thumbs/facial-salon.webp" data-full-image="../images/samples-20260812/facial-salon.webp" alt="明るく清潔感のあるフェイシャルサロンのホームページサンプル" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">フェイシャルサロン</p><p class="text-xs text-[#6B7888] mt-1">清潔感と安心感が伝わる明るい構成</p></div>
           </article>
-          <article class="sample-card" data-category="beauty">
+          <article class="sample-card" id="sample-esthetic" data-category="beauty">
             <button type="button" class="sample-button" data-sample-image aria-label="エステサロン VERDE SKINのサンプルを拡大"><img src="../images/samples-20260812/thumbs/esthetic-verde.webp" data-full-image="../images/samples-20260812/esthetic-verde.webp" alt="深いグリーンで落ち着いた空間を表現したエステサロンのホームページサンプル" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">エステサロン｜VERDE SKIN</p><p class="text-xs text-[#6B7888] mt-1">落ち着いた空間と施術価値を丁寧に表現</p></div>
           </article>
@@ -318,7 +318,7 @@
             <button type="button" class="sample-button" data-sample-image aria-label="整体スタジオ AXISのサンプルを拡大"><img src="../images/samples-20260812/thumbs/seitai-axis.webp" data-full-image="../images/samples-20260812/seitai-axis.webp" alt="姿勢分析と予約導線を分かりやすく配置した整体スタジオのホームページサンプル" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">整体スタジオ｜AXIS</p><p class="text-xs text-[#6B7888] mt-1">姿勢分析から予約までを明快に案内</p></div>
           </article>
-          <article class="sample-card" data-category="business">
+          <article class="sample-card" id="sample-seitai" data-category="business">
             <button type="button" class="sample-button" data-sample-image aria-label="整体院 ひだまりのサンプルを拡大"><img src="../images/samples-20260812/thumbs/seitai-hidamari.webp" data-full-image="../images/samples-20260812/seitai-hidamari.webp" alt="身体の悩みと相談予約を親しみやすく案内する整体院のホームページサンプル" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">整体院｜ひだまり</p><p class="text-xs text-[#6B7888] mt-1">悩み別の案内と相談予約を親しみやすく配置</p></div>
           </article>
@@ -342,7 +342,7 @@
             <button type="button" class="sample-button" data-sample-image aria-label="環境・地域企業 MIDORI GROUPのサンプルを拡大"><img src="../images/samples-20260812/thumbs/corporate-midori.webp" data-full-image="../images/samples-20260812/corporate-midori.jpg" alt="環境への理念と地域での取り組みを伝える企業ホームページのサンプル" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">環境・地域企業｜MIDORI GROUP</p><p class="text-xs text-[#6B7888] mt-1">理念と取り組みを親しみやすく発信</p></div>
           </article>
-          <article class="sample-card" data-category="beauty">
+          <article class="sample-card" id="sample-hair" data-category="beauty">
             <button type="button" class="sample-button" data-sample-image aria-label="美容室 LUMIÈRE HAIRのサンプルを拡大"><img src="../images/samples-20260812/thumbs/hair-lumiere.webp" data-full-image="../images/samples-20260812/hair-lumiere.webp" alt="ヘアスタイルと上質な雰囲気を軽やかに表現した美容室のホームページサンプル" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">美容室｜LUMIÈRE HAIR</p><p class="text-xs text-[#6B7888] mt-1">ヘアスタイルと上質感を軽やかに表現</p></div>
           </article>
@@ -362,7 +362,7 @@
             <button type="button" class="sample-button" data-sample-image aria-label="美容室 スタイルギャラリーのサンプルを拡大"><img src="../images/samples-20260812/thumbs/hair-style-gallery.webp" data-full-image="../images/samples-20260812/hair-style-gallery.jpg" alt="ヘアスタイル事例と予約導線を整理した美容室のホームページサンプル" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">美容室｜スタイルギャラリー</p><p class="text-xs text-[#6B7888] mt-1">スタイル事例と予約導線を分かりやすく配置</p></div>
           </article>
-          <article class="sample-card" data-category="food">
+          <article class="sample-card" id="sample-bistro-verde" data-category="food">
             <button type="button" class="sample-button" data-sample-image aria-label="ビストロ Bistro Verdeのサンプルを拡大"><img src="../images/samples-20260812/thumbs/bistro-verde.webp" data-full-image="../images/samples-20260812/bistro-verde.png" alt="店内や料理の写真と席の予約ボタンを配置したビストロのホームページのパソコン・スマートフォン表示例" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">ビストロ｜Bistro Verde</p><p class="text-xs text-[#6B7888] mt-1">店内の雰囲気と季節の料理を紹介し、席の予約へ</p></div>
           </article>
@@ -374,7 +374,7 @@
             <button type="button" class="sample-button" data-sample-image aria-label="ウェルネスサロンのサンプルを拡大"><img src="../images/samples-20260812/thumbs/wellness-salon.webp" data-full-image="../images/samples-20260812/wellness-salon.jpg" alt="施術メニューと安心感をやさしい色合いで紹介するウェルネスサロンのホームページサンプル" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">ウェルネスサロン</p><p class="text-xs text-[#6B7888] mt-1">施術メニューと安心感をやさしく紹介</p></div>
           </article>
-          <article class="sample-card" data-category="food">
+          <article class="sample-card" id="sample-cafe" data-category="food">
             <button type="button" class="sample-button" data-sample-image aria-label="カフェ HINATA COFFEEのサンプルを拡大"><img src="../images/samples-20260812/thumbs/cafe-hinata.webp" data-full-image="../images/samples-20260812/cafe-hinata.webp" alt="カフェメニューと店舗の温かさを明るく伝えるホームページサンプル" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">カフェ｜HINATA COFFEE</p><p class="text-xs text-[#6B7888] mt-1">メニューと店舗の温かさを明るく発信</p></div>
           </article>
@@ -382,7 +382,7 @@
             <button type="button" class="sample-button" data-sample-image aria-label="会席料理店 KAGURAのサンプルを拡大"><img src="../images/samples-20260812/thumbs/restaurant-kagura.webp" data-full-image="../images/samples-20260812/restaurant-kagura.webp" alt="会席料理の写真を主役にした格調高い飲食店ホームページのサンプル" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">会席料理店｜KAGURA</p><p class="text-xs text-[#6B7888] mt-1">料理写真を主役にした格調高いデザイン</p></div>
           </article>
-          <article class="sample-card" data-category="food">
+          <article class="sample-card" id="sample-bakery" data-category="food">
             <button type="button" class="sample-button" data-sample-image aria-label="ベーカリー PAN NO MORIのサンプルを拡大"><img src="../images/samples-20260812/thumbs/bakery-pan-no-mori.webp" data-full-image="../images/samples-20260812/bakery-pan-no-mori.webp" alt="パンの商品情報と焼きたての魅力を親しみやすく伝えるベーカリーのホームページサンプル" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">ベーカリー｜PAN NO MORI</p><p class="text-xs text-[#6B7888] mt-1">焼きたての魅力と商品情報を親しみやすく紹介</p></div>
           </article>
@@ -390,7 +390,7 @@
             <button type="button" class="sample-button" data-sample-image aria-label="イタリアン TRATTORIA LUCEのサンプルを拡大"><img src="../images/samples-20260812/thumbs/restaurant-trattoria.webp" data-full-image="../images/samples-20260812/restaurant-trattoria.webp" alt="パスタ料理と店内の雰囲気を印象的に見せるイタリアンレストランのホームページサンプル" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">イタリアン｜TRATTORIA LUCE</p><p class="text-xs text-[#6B7888] mt-1">料理と店内の雰囲気を印象的に表現</p></div>
           </article>
-          <article class="sample-card" data-category="food">
+          <article class="sample-card" id="sample-yakiniku" data-category="food">
             <button type="button" class="sample-button" data-sample-image aria-label="焼肉店のサンプルを拡大"><img src="../images/samples-20260812/thumbs/restaurant-yakiniku.webp" data-full-image="../images/samples-20260812/restaurant-yakiniku.webp" alt="焼肉の料理写真を力強く見せる飲食店ホームページのサンプル" loading="lazy" width="720" height="540"></button>
             <div class="p-4"><p class="font-bold text-[#465F7E]">焼肉店</p><p class="text-xs text-[#6B7888] mt-1">力強い料理写真で来店意欲を高める構成</p></div>
           </article>
