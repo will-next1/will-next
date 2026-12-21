@@ -691,3 +691,21 @@ body {
     margin-inline: auto;
   }
 }
+
+@media (max-width: 640px) {
+  .production-hero { padding-top: 2rem; }
+  .production-hero .hero-lead { margin-top: 1rem; }
+}
+.production-prices {
+  display: inline-grid;
+  gap: 0.35rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+.production-prices strong {
+  font-size: 1.25rem;
+  color: #205e78;
+}
+.production-prices span {
+  font-size: 0.875rem;
+}

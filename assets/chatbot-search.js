@@ -95,6 +95,10 @@ function normalizeText(text) {
 
 // 業種と移動先は固定し、入力された文字列をHTMLやURLに入れない。
 const WEBSITE_SAMPLES = [
+    [/建設|建築|工務店/, '建設会社', 'sample-construction'],
+    [/製造|金属加工/, '製造業', 'sample-manufacturing'],
+    [/不動産|住宅/, '不動産会社', 'sample-housing'],
+    [/会計事務所|税理士/, '会計事務所', 'sample-accounting'],
     [/福祉|介護|デイサービス|老人ホーム|高齢者|こもれび/, '福祉施設', 'sample-komorebi', 'デイサービス「こもれび」では、施設での一日を写真で伝え、見学の相談へ案内しています。'],
     [/ビストロ|bistroverde/, 'ビストロ', 'sample-bistro-verde', '「Bistro Verde」では、店内や料理の写真と一緒に、席を予約するボタンを配置しています。'],
     [/カフェ|喫茶/, 'カフェ', 'sample-cafe'],
@@ -128,9 +132,49 @@ function websiteSampleAnswer(q, followUp = false) {
     }};
 }
 
+// 依頼先の地域や業種より、具体的に尋ねられた契約条件や費用を優先する。
+function websiteInquiry(q, lastFaqId, category, region) {
+    if (/診断|月額プラン|コンサル|経営相談|集客支援|インスタ|instagram|他社|既存/.test(q)) return null;
+    const site = /ホームページ|web制作|ウェブ制作|シンプル制作|制作代行/.test(q);
+    const context = category === 'ホームページ制作' || lastFaqId?.startsWith('website-');
+    const short = context && /^(?:それの|その)?(?:契約期間|キャンセル|解約|支払|実績|何ページ|納期|お直し|修正)/.test(q);
+    const production = site || short || /制作(?:の|中|途中|契約|費|料金|実績)|納品後/.test(q);
+    if (production && /キャンセル|解約|返金|取り消し/.test(q)) return 'payment-estimate-cancel';
+    if (production && /契約期間|最低契約|何か月契約|契約の期間|契約の縛り/.test(q)) return 'website-contract';
+    if (production && /後払|支払|振込|払います|いつ払|払う|入金/.test(q) && !/分割|カード|前金|着手金|月額/.test(q)) return 'payment-method';
+    if ((production || context || /制作中|制作途中/.test(q)) && /(?:制作|作業)(?:の)?(?:中|途中)|納品前/.test(q) && /修正|お直し/.test(q)) return 'website-draft-fix';
+    if (/料金表.*(?:修正|差し替え)|1か月.*(?:過ぎ|超え|以降).*修正|修正.*1か月/.test(q)) return 'website-after-fix';
+    if ((site || context) && /保守|管理料金|管理費/.test(q)) return 'website-after-management';
+    if ((site || context) && /月額|毎月|月々|月にいくら|維持費|サーバー代/.test(q) && !/修正|ドメイン.*メール/.test(q)) return 'website-domain-hosting';
+    if (/制作事例|納品したホームページ|何件.*(?:作|制作|納品)|(?:制作|納品).*何件/.test(q)) return 'website-work';
+    if (/ネットショップ|ecホームページ/.test(q) && /作れ|制作|対応|頼め/.test(q)) return 'website-pages-features';
+    if (/(?:66|99),?000円/.test(q) && /何ページ|ページ数/.test(q)) return 'website-pages-features';
+    if (/(?:66|99),?000円/.test(q) && /税込|税別|消費税/.test(q)) return 'website-price';
+    if (/^ホームページ(?:の制作|制作)?を(?:頼みたい|お願いしたい|依頼したい|申し込みたい)(?:です)?$/.test(q)) return 'website-flow';
+    if (/制作実績|納品実績|^実績|ホームページ.*実績|実績.*ホームページ|の実績(?:は|を|が|$)/.test(q)) return 'website-work';
+    if (production && /何ページ|ページ数は/.test(q)) return 'website-pages-features';
+    if (/新しい(?:内容|料金|写真|文章).*(?:修正|差し替え)|お直し|作り直し.*無料|納品後.*(?:修正|写真|差し替え)|(?:新しい写真|料金改定|写真の差し替え).*(?:無料|いくら|料金)/.test(q)) return 'website-after-fix';
+    if (/^(?:制作費|制作料金)(?:は|いくら|はいくら|はいくらですか|を教えて)?$/.test(q)) return 'website-price';
+    if (/見本|サンプル|制作例|制作事例|作例/.test(q)) return null;
+    const location = region || /から(?:でも|も)(?:依頼|相談|頼|お願い)/.test(q);
+    const industry = /業種|サロン以外|建設|建築|製造|不動産|運送|農業|学習塾|工務店|士業|事務所|クリニック|企業|会社|介護施設|福祉施設|飲食店|整体院|ネイルサロン(?:でも|のホームページ)|美容室(?:でも|のホームページ)|(?:業|店|院|工場|教室|法人|施設|事業者)(?:でも|のホームページ)/.test(q);
+    if ((location || industry) && /料金|制作費|いくら|金額/.test(q) && production && !/修正|訪問|交通費|出張|維持費/.test(q)) return 'website-price';
+    if (production && /納期|何日|何週間|いつ完成/.test(q) && !/納品後|修正/.test(q)) return 'website-period';
+    if (/訪問|出張|交通費|来て|集客|予約|制作費|料金|いくら|納期|修正|安全|ai活用/.test(q)) return null;
+    if (/^契約期間(?:は|はどのくらいですか)?$/.test(q)) {
+        if (category === '美容サロンの集客支援') return 'salon-meo-cancel';
+        return ['website-contract', 'salon-meo-cancel'];
+    }
+    if (/^(?:建設業|製造業|飲食店|不動産業|学習塾|運送業|農業|士業|福祉施設)(?:は|でも|も)?$/.test(q) && lastFaqId !== 'website-samples') return 'website-area';
+    if (!site && /^(?:遠方|県外)でも相談/.test(q)) return 'salon-remote';
+    if (site && /のホームページ(?:は|を|も)?(?:作れますか|制作できますか|お願いできますか|頼めますか)$/.test(q) && !/複数|機能|決済|会員|無料|予約|急ぎ|写真|ブログ|ネットショップ|ecホームページ/.test(q)) return 'website-area';
+    if ((industry || location) && /対応|お願い|作れ|依頼|頼め|大丈夫|可能|業種|相談でき|制作でき|作って/.test(q)) return 'website-area';
+    return null;
+}
+
 // 料金や診断は、共通語の一致数よりも質問中のサービス名を優先する。
 // 文脈だけで別サービスの金額・納期を断定しない。
-function routeFaqIntent(q, lastFaqId) {
+function routeFaqIntent(q, lastFaqId, category) {
     const result = (...ids) => {
         const candidates = ids.map(findFaqById).filter(Boolean);
         if (!candidates.length) return { type: 'none' };
@@ -141,6 +185,8 @@ function routeFaqIntent(q, lastFaqId) {
     const plan = /ライト|スタンダード|プレミアム/.test(q);
     const diagnosis = /診断|レポート/.test(q);
     if (/パスワード|認証コード|顧客名簿/.test(q) || /ログイン情報.*(送|教え|入力)/.test(q)) return result('contact-security');
+    if (/相談だけ.*(?:無料|有料|いくら|料金)/.test(q)) return result('consultation-free');
+    if (/診断/.test(q) && /何問|何分野|22問|10問/.test(q) && /サロン|無料|セルフ|シート|10問|22問/.test(q)) return result('salon-self-check');
     if (/相談だけ|契約しないと|契約なしで相談|契約せず(?:に)?相談|勝手に契約|契約になります|契約成立/.test(q)) return result('consultation-contract');
     // 管理者が用意した具体的な質問は、広いカテゴリーの案内より優先する。
     const specific = faqData.filter(f => f.specific && f.questions.some(question => normalizeText(question) === q));
@@ -162,6 +208,20 @@ function routeFaqIntent(q, lastFaqId) {
         if (chatPrivacy || /サイバー(?:攻撃|対策|セキュリティ)|ホームページの安全性|セキュリティ対策|情報漏[え洩れ]|不正アクセス/.test(q)) return result('site-security');
         if (/^(?:安全性|安全|個人情報|セキュリティ|https|ssl|プライバシー|ウイルス対策)(?:は|について|ですか|は大丈夫ですか)?$/.test(q)) return result('site-security');
     }
+    const web = /ホームページ|web制作|ウェブ制作|制作代行|シンプル制作|(?:66|99),?000円/.test(q);
+    const salon = !web && (/経営支援|経営相談|集客支援|コンサル/.test(q)
+        || (category === '美容サロンの集客支援' || lastFaqId?.startsWith('salon-')) && !/制作|納品/.test(q));
+    const region = /北海道|青森県?|岩手県?|宮城県?|秋田県?|山形県?|福島県?|茨城県?|栃木県?|群馬県?|埼玉県?|千葉県?|東京都?|神奈川県?|新潟県?|富山県?|石川県?|福井県?|山梨県?|長野県?|岐阜県?|静岡県?|愛知県?|三重県?|滋賀県?|京都府?|大阪府?|兵庫県?|奈良県?|和歌山県?|鳥取県?|島根県?|岡山県?|広島県?|山口県?|徳島県?|香川県?|愛媛県?|高知県?|福岡県?|佐賀県?|長崎県?|熊本県?|大分県?|宮崎県?|鹿児島県?|沖縄県?|全国|県外|他県|遠方|名古屋|横浜|札幌|神戸|仙台|地方|(?:都|府|県|市|区)(?=から|でも|ですが|に住)|対応地域|対応エリア/.exec(q);
+    if (salon && /実績|支援事例/.test(q)) return result('salon-work');
+    if (salon && !/個人サロン/.test(q) && /業種|どんなサロン|サロン以外|美容室以外|(?:業|店|施設|サロン|美容室)でも/.test(q)) return result('salon-meo-type');
+    if (salon && /対応地域|対応エリア|訪問エリア/.test(q)) return result('salon-visit-area');
+    if (region && !/料金|金額|いくら|制作費|納期|訪問|交通費|出張|来て|住所|所在地|実績|事例|サンプル|診断|修正|予約|契約|インスタ|instagram|採用|補助金|出身|所在地|月額|毎月|保守|支払|後払|何ページ|決済|ネットショップ/.test(q)
+        && (q === region[0] || /でも|から|ですが|です$|対応|依頼|頼め|お願い|可能|相談|大丈夫|作れ|制作|は$|も$|に住/.test(q))) {
+        return result(salon ? 'salon-remote' : 'website-nationwide');
+    }
+    if (salon && /^月額(?:料金)?(?:は|はいくら)?$/.test(q)) return result('salon-plan-comparison');
+    const inquiry = websiteInquiry(q, lastFaqId, category, region);
+    if (inquiry) return Array.isArray(inquiry) ? result(...inquiry) : result(inquiry);
     const sample = websiteSampleAnswer(q, lastFaqId === 'website-samples');
     if (sample) return sample;
     const latestAi = routeLatestAiTopic(q);
@@ -353,6 +413,7 @@ function routeServiceIntent(q) {
     if (/^line(?:ではなく|じゃなく|でなく)[、,]?(?:メール|電話|フォーム)で.*(?:相談|連絡|問(?:い)?合)/.test(q)) return 'contact-general';
     if (/line/.test(q) && !/活用|運用|集客|配信|リンク|設置|ボタン|つな|お客様|顧客|自店|店舗の|お店の|うちの|公式を作/.test(q) &&
         /lineで.*(?:相談|連絡|問(?:い)?合)|(?:相談|連絡|問(?:い)?合).*lineで|公式line.*(?:あります|ある|教え|追加)|line.*(?:連絡先|id|qrコード)/.test(q)) return 'contact-line';
+    if (/全業種|対応業種|どの業種|どんな業種|業種を問わず/.test(q) || (site && /業種|サロン以外|全国対応/.test(q))) return 'service-overview';
     if (/サロン以外.*(?:業種|会社|頼|相談)|(?:飲食店|整体院|一般企業).*(?:ホームページ.*(?:制作|作)|でも.*(?:頼|お願い|対応))/.test(q)) return 'service-overview';
 
     if (/^(?:全国(?:から)?(?:対応|相談)(?:ですか|できますか|してますか|可能ですか)?|(?:zoom|ズーム|オンライン)で(?:打ち合わせ|面談|相談)(?:できますか|できる|したい|は可能ですか)(?:ですか)?)$/.test(q)) return 'salon-remote';
@@ -622,7 +683,7 @@ function searchFollowUp(q, lastFaqId) {
     }
     if (/^(それ|これ|そのプラン)?(は|の)?(期間|納期|いつできる|何日|何か月|どれくらいかかる)(は|ですか|くらい|かかりますか)?$/.test(q)) {
         if (last.id.startsWith('audit-')) return result('audit-delivery');
-        if (['website-price','website-scope','website-flow','website-period','website-plan-choice','website-photos','website-writing','website-samples','website-mobile','website-sns-only'].includes(last.id)) return result('website-period');
+        if (['website-price','website-scope','website-flow','website-period','website-plan-choice','website-photos','website-writing','website-samples','website-area','website-nationwide','website-work','website-contract','website-mobile','website-sns-only'].includes(last.id)) return result('website-period');
         if (['website-lesson','website-after-fix','consultation-free'].includes(last.id)) return result(last.id);
         if (last.id.startsWith('salon-diagnosis')) return result('salon-diagnosis-details');
         if (/^salon-(light|standard|premium)-price$|^salon-plan-comparison$/.test(last.id)) return result('salon-meo-cancel');
@@ -672,7 +733,7 @@ function searchAnswer(query, currentCategory = null, lastFaqId = null) {
     const followUp = searchFollowUp(normQuery, lastFaqId);
     if (followUp) return { ...followUp, contextFaqId: followUp.contextFaqId || lastFaqId };
 
-    const routed = routeFaqIntent(normQuery, lastFaqId);
+    const routed = routeFaqIntent(normQuery, lastFaqId, currentCategory);
     if (routed) return routed;
 
     const candidates = [];

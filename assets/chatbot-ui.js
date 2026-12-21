@@ -3,14 +3,34 @@ const chatbotSiteRoot = new URL('../', document.currentScript.src);
 document.addEventListener('DOMContentLoaded', () => {
     const chatButton = document.getElementById('chatbot-button');
     const chatWindow = document.getElementById('chatbot-window');
+    if (!chatButton || !chatWindow) return;
+
+    chatButton.addEventListener('click', () => {
+        chatWindow.setAttribute('aria-labelledby', 'chatbot-title');
+        chatWindow.innerHTML = `
+    <div id="chatbot-header">
+        <div id="chatbot-title-group">
+            <span id="chatbot-title">よくある質問</span>
+            <span id="chatbot-subtitle">登録済みの回答をご案内します</span>
+        </div>
+        <button type="button" id="chatbot-close" aria-label="チャットを閉じる">✕</button>
+    </div>
+    <div id="chatbot-messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
+    <div id="chatbot-input-area">
+        <input type="text" id="chatbot-input" aria-label="質問" placeholder="質問を入力してください" maxlength="200" autocomplete="off">
+        <button type="button" id="chatbot-send">送信</button>
+    </div>
+        `;
+        initializeChat(chatButton, chatWindow);
+    }, { once: true });
+});
+
+function initializeChat(chatButton, chatWindow) {
     const closeBtn = document.getElementById('chatbot-close');
     const messages = document.getElementById('chatbot-messages');
     const input = document.getElementById('chatbot-input');
     const sendBtn = document.getElementById('chatbot-send');
 
-    if (!chatButton || !chatWindow || !closeBtn || !messages || !input || !sendBtn) {
-        return;
-    }
 
     let currentCategory = null; // 現在の会話カテゴリーを一時記憶
     let lastFaqId = null; // 直前に表示した回答。タブを閉じれば消える。
@@ -78,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // チャットを開く
-    chatButton.addEventListener('click', async () => {
+    async function startChat() {
         openChat();
 
         // 初回のみデータ読み込みと初期メッセージ表示
@@ -88,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
             messages.scrollTop = 0;
         }
         closeBtn.focus();
-    });
+    }
 
     // チャットを閉じる
     closeBtn.addEventListener('click', closeChat);
@@ -402,4 +422,6 @@ document.addEventListener('DOMContentLoaded', () => {
         d.textContent = str;
         return d.innerHTML;
     }
-});
+    chatButton.addEventListener('click', startChat);
+    startChat();
+}
