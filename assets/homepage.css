@@ -105,10 +105,12 @@ body.home-page { background:var(--home-paper); color:var(--home-ink); font-famil
 .home-company>.max-w-7xl { max-width:1204px; }
 .home-contact-banner { padding:64px 0 70px; background:linear-gradient(#132b44e6,#132b44ee),url('../images/home-hero-20260903.webp') center 55%/cover; color:white; text-align:center; }
 .home-contact-banner .home-eyebrow { color:#d5bd9a; }
-.home-contact-banner h2 { font-weight:400; font-size:29px; line-height:1.9; letter-spacing:.07em; }
+.home-contact-banner h2 { word-break:keep-all; overflow-wrap:anywhere; font-weight:400; font-size:29px; line-height:1.9; letter-spacing:.07em; }
 .home-contact-buttons { display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:760px; margin:30px auto 0; }
 .home-button--outline { background:transparent; border:1px solid #ffffff80; }
 .home-button--outline:hover { background:#ffffff15; }
+.home-contact-phone { white-space:nowrap; }
+.home-service-copy h3,.home-support-grid h3,.home-profile-message,.home-footer-bottom { text-wrap:balance; }
 .home-contact { padding-top:65px; padding-bottom:65px; }
 .home-contact .text-brand-gold { color:var(--home-gold); }
 .home-contact h2 { font-weight:500; }
@@ -164,7 +166,7 @@ body.home-page { background:var(--home-paper); color:var(--home-ink); font-famil
   .home-hero h1 { font-size:clamp(23px,7vw,30px); line-height:1.75; letter-spacing:.04em; }
   .home-hero h1>span:first-child { white-space:nowrap; }
   .home-hero h1>span:last-child { max-width:10em; margin-inline:auto; }
-  .home-hero-lead { font-size:13px; margin:14px auto 12px; text-wrap:balance; }
+  .home-hero-lead { font-size:clamp(11px,3.6vw,13px); margin:14px auto 12px; text-wrap:balance; }
   .home-hero-lead span { display:block; }
   .home-hero .home-hero-contact { margin-bottom:18px; }
   .home-entry-grid { grid-template-columns:1fr; gap:13px; max-width:350px; }
@@ -207,11 +209,11 @@ body.home-page { background:var(--home-paper); color:var(--home-ink); font-famil
   .home-contact { padding-top:50px; padding-bottom:50px; }
   .home-contact h2 { font-size:25px; }
   .home-form-details { display:none; }
-  /* Reserve the right edge for the two floating buttons while scrolling. */
-  .home-form-link { margin-top:0; padding-right:148px; }
+  .home-contact-phone { display:block; margin-top:6px; }
+  .home-contact-phone span { display:none; }
+  .home-form-link { margin-top:0; }
   .home-form-link .home-form-button { gap:6px; padding-inline:12px; }
   .home-footer-bottom { flex-direction:column; text-align:center; }
-  .home-page #chatbot-button { min-width:0; min-height:44px; font-size:12px; padding:10px 14px; right:12px; bottom:max(12px,env(safe-area-inset-bottom)); }
   .back-to-top { right:15px; bottom:74px; width:40px; height:40px; }
 }
 @media(max-width:360px) {

@@ -371,3 +371,71 @@
     transition: none;
   }
 }
+
+/* Keep the existing controls clear of the footer and enlarged samples. */
+body:has(.image-modal.is-open) :is(#chatbot-button, .back-to-top) {
+  visibility: hidden;
+}
+
+@media (min-width: 801px) and (max-width: 1365px) {
+  .back-to-top {
+    right: 13.5rem;
+    bottom: 1.4rem;
+  }
+
+  .page-shell footer {
+    padding-bottom: 6.5rem;
+  }
+
+  .home-footer-bottom {
+    padding-bottom: 4.5rem;
+  }
+}
+
+/* Use the free space beside the menu so the launcher never hides mobile copy. */
+@media (max-width: 800px) {
+  #chatbot-button {
+    top: 12px;
+    right: 76px;
+    bottom: auto;
+    min-height: 44px;
+    min-width: 0;
+    padding: 9px 10px;
+    gap: 4px;
+    font-size: 12px;
+    box-shadow: 0 3px 10px #1a30501f;
+  }
+
+  .home-page #chatbot-button { top: 15px; }
+  .back-to-top {
+    top: 14px;
+    bottom: auto;
+    right: 224px;
+    width: 40px;
+    height: 40px;
+    z-index: 101;
+    box-shadow: none;
+  }
+  .home-page .back-to-top { top: 17px; }
+}
+@media (max-width: 455px) {
+  #chatbot-button__icon { display: none; }
+  .back-to-top { right: 192px; }
+}
+@media (max-width: 415px) {
+  .home-header-inner, .page-shell header > div { padding-inline: 10px; }
+  .home-brand-name { font-size: clamp(21px, calc(16vw - 36.5px), 25px); }
+  .page-shell header img { width: 24px; }
+  .page-shell header a[aria-label] { gap: 4px; }
+  .page-shell header a[aria-label] span:first-child { font-size: 14px; }
+  .page-shell header a[aria-label] span:last-child { font-size: 9px; }
+  #chatbot-button { right: 62px; }
+  .back-to-top { right: 177px; }
+}
+@media (max-width: 359px) {
+  body:has(.back-to-top.is-visible) .home-brand-name { font-size: 17px; }
+  body:has(.back-to-top.is-visible) .home-brand-company { letter-spacing: 0; }
+  body:has(.back-to-top.is-visible) .page-shell header img { display: none; }
+  #chatbot-button { padding-inline: 6px; font-size: 11px; }
+  .back-to-top { right: 162px; }
+}
