@@ -377,19 +377,57 @@ body:has(.image-modal.is-open) :is(#chatbot-button, .back-to-top) {
   visibility: hidden;
 }
 
-@media (min-width: 801px) and (max-width: 1365px) {
+/* Leave the page content clear, including on laptops between sections. */
+@media (width > 800px) {
+  body {
+    --tool-edge: max(32px, calc(50% - 608px));
+    --tool-top: 14px;
+  }
+
+  .home-page {
+    --tool-edge: max(28px, calc(50% - 736px));
+    --tool-top: 23px;
+  }
+
+  #chatbot-button, .back-to-top {
+    top: var(--tool-top);
+    bottom: auto;
+    height: 44px;
+    box-shadow: 0 3px 10px #1a30501f;
+  }
+
+  #chatbot-button {
+    right: var(--tool-edge);
+    width: 154px;
+    min-height: 44px;
+    padding: 9px;
+    font-size: 13px;
+  }
+
   .back-to-top {
-    right: 13.5rem;
-    bottom: 1.4rem;
+    right: calc(var(--tool-edge) + 166px);
+    width: 44px;
+    z-index: 101;
   }
 
-  .page-shell footer {
-    padding-bottom: 6.5rem;
-  }
+  .home-desktop-nav { margin-right: 226px; }
+}
 
-  .home-footer-bottom {
-    padding-bottom: 4.5rem;
-  }
+@media (width > 800px) and (min-height: 561px) {
+  #chatbot-window { top: calc(var(--tool-top) + 60px); bottom: auto; }
+}
+
+@media (800px < width <= 1000px) {
+  .home-desktop-nav { gap: 14px; }
+}
+
+@media (800px < width < 1200px) {
+  body:not(.home-page) { --tool-edge: 92px; }
+}
+
+@media (min-width: 1200px) {
+  .desktop-nav { margin-right: 224px; gap: 12px; padding-inline: 8px; }
+  .desktop-nav > a { padding-inline: 10px; }
 }
 
 /* Use the free space beside the menu so the launcher never hides mobile copy. */
